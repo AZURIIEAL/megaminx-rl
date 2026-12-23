@@ -1,0 +1,32 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - name: Install (PyTorch for the processor, since there's no GPU here)
+        run: |
+          sed -e 's/cu126/cpu/g' requirements.txt > requirements-cpu.txt
+          pip install -r requirements-cpu.txt
+      - name: Run the tests
+        run: python -m pytest
+      - name: Check that the diagrams can be redrawn
+        run: python docs/make_diagrams.py

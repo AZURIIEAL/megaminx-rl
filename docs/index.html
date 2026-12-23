@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>megaminx-rl</title>
+<style>
+  body { background:#0d111c; color:#ecf1fa; font:16px/1.6 system-ui, sans-serif; margin:0; }
+  main { max-width:760px; margin:auto; padding:48px 24px 80px; }
+  h1 { font-size:34px; margin:0 0 6px; }
+  p { color:#c4cde0; }
+  .lead { color:#9aa7c2; font-size:18px; margin-top:0; }
+  img { width:100%; border-radius:10px; margin:20px 0; }
+  .links { display:grid; gap:12px; margin-top:24px; }
+  a.card { display:block; background:#151b2b; border-radius:10px; padding:16px 20px;
+           color:#ecf1fa; text-decoration:none; border-left:3px solid #ffcd60; }
+  a.card:hover { background:#1f283d; }
+  a.card.repo { border-color:#6ef5aa; }
+  a.card b { font-size:18px; }
+  a.card span { display:block; color:#9aa7c2; font-size:14px; margin-top:2px; }
+  h2 { font-size:22px; margin:36px 0 6px; }
+  b { color:#ecf1fa; }
+  table { border-collapse:collapse; width:100%; margin:16px 0; font-size:15px; }
+  th, td { text-align:left; padding:8px 12px; border-bottom:1px solid #1f283d; }
+  th { color:#9aa7c2; font-weight:500; }
+  tr.win td { color:#6ef5aa; font-weight:600; }
+</style>
+</head>
+<body>
+<main>
+  <h1>megaminx-rl</h1>
+  <p class="lead">A neural network that taught itself to solve a megaminx by turning circles.</p>
+  <div class="links">
+    <a class="card" href="play.html">
+      <b>Scramble a megaminx and watch it solve it &rarr;</b>
+      <span>The trained network runs right in your browser, with nothing to install.</span>
+    </a>
+  </div>
+  <img src="diagrams/hero.svg" alt="The trained network solving a scrambled megaminx, on the circles and in 3D.">
+  <p>On the left, the megaminx is drawn as twelve circles, one for each face. Each dot is a sticker. Turn a circle and
+  its dots slide along it, while the solid on the right makes the same turn.</p>
+
+  <h2>How it taught itself</h2>
+  <p>Nobody showed it how to solve a megaminx. For the first hour it scrambled solved ones and <b>counted the turns</b>,
+  learning which positions tend to be further away. After that it <b>looked one turn ahead</b> and used its own guesses there
+  to correct its guess now, for almost six hours more.</p>
+  <img src="diagrams/progress.svg" alt="During an hour of training, short scrambles are solved first and longer ones follow.">
+
+  <h2>Solving a full scramble</h2>
+  <p>For a fully mixed megaminx its guesses are still rough, so it keeps the <b>4,096 most promising positions</b> open at
+  every turn, until one of them gets home.</p>
+  <img src="diagrams/search.svg" alt="One real search. The path that solves it falls far down the beam many times and climbs back.">
+  <table>
+    <tr><th>Megaminxes scrambled by 70 turns</th><th>Solved</th><th>Average solution</th></tr>
+    <tr class="win"><td>Circle CNN: filters that slide round the circles (6.7 hours of training)</td><td>50 of 50</td><td>173 turns</td></tr>
+    <tr><td>Circle CNN (1 hour)</td><td>47 of 50</td><td>186 turns</td></tr>
+    <tr><td>A plain network that knows nothing about circles (1 hour)</td><td>44 of 50</td><td>170 turns</td></tr>
+  </table>
+  <p>Averages leave out the scrambles a network couldn't solve. The solutions are long: it gets there, but not by the shortest way.
+  Keeping eight times as many positions open brings the best network down to about 126 turns.</p>
+
+  <div class="links">
+    <a class="card" href="look_inside.html">
+      <b>Inside the megaminx solver's brain &rarr;</b>
+      <span>Five simple experiments on what the trained network's filters learned, explained for beginners.</span>
+    </a>
+    <a class="card repo" href="https://github.com/AZURIIEAL/megaminx-rl">
+      <b>The code on GitHub &rarr;</b>
+      <span>The game, the training, and diagrams of how the network picks turns and teaches itself.</span>
+    </a>
+  </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Watch it solve a megaminx</title>
+<meta name="description" content="Scramble a megaminx and watch a neural network solve it, in your browser.">
+<style>
+  * { box-sizing:border-box; }
+  body { background:#16181f; color:#eef1f8; font:16px/1.6 system-ui, sans-serif; margin:0; }
+  main { max-width:1040px; margin:auto; padding:28px 24px 64px; }
+  a { color:#ffcd60; }
+  h1 { font-size:30px; line-height:1.25; margin:10px 0 4px; }
+  .lead { color:#c4cde0; margin:0 0 20px; }
+  .views { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  canvas { display:block; width:100%; aspect-ratio:1; background:#23262f; border-radius:14px;
+           user-select:none; -webkit-user-select:none; -webkit-touch-callout:none; }
+  #status { min-height:29px; margin:16px 0 12px; font-size:18px; font-variant-numeric:tabular-nums; }
+  #status.done { color:#6ef5aa; }
+  .bar { display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+  button { font:inherit; color:#eef1f8; background:#30343f; border:1px solid #474d5c; border-radius:9px;
+           padding:9px 18px; cursor:pointer; touch-action:manipulation; }
+  button:hover:enabled { background:#3a3f4c; }
+  button:disabled { opacity:.45; cursor:default; }
+  button:focus-visible, input:focus-visible, a:focus-visible { outline:3px solid #96beff; outline-offset:2px; }
+  #start { background:#ffcd60; border-color:#ffcd60; color:#23262f; font-weight:650; min-width:122px; }
+  #start:hover:enabled { background:#ffdb8c; }
+  label { display:flex; align-items:center; gap:10px; margin-left:auto; color:#a2a9ba; }
+  input { accent-color:#ffcd60; width:130px; }
+  #plan { display:flex; flex-wrap:wrap; gap:6px; list-style:none; margin:18px 0 0; padding:0; min-height:34px; }
+  #plan li { min-width:34px; padding:2px 8px; border-bottom:4px solid var(--face); text-align:center; background:#23262f; border-radius:6px; color:#c4cde0; }
+  #plan .played { color:#6ef5aa; }
+  #plan .now { background:#ffcd60; color:#23262f; }
+  h2 { font-size:18px; margin:26px 0 8px; }
+  #turns { display:grid; grid-template-columns:repeat(4, 1fr); gap:8px; }
+  #turns div { display:flex; align-items:center; gap:6px; background:#23262f; border-left:5px solid var(--face); border-radius:8px; padding:6px 8px 6px 12px; }
+  #turns span { flex:1; font-size:15px; }
+  #turns button { padding:3px 12px; font-size:18px; }
+  .hint, #device { color:#a2a9ba; font-size:14px; margin:10px 0 0; }
+  @media (max-width:860px) { #turns { grid-template-columns:repeat(3, 1fr); } }
+  @media (max-width:600px) {
+    main { padding:18px 14px 48px; }
+    h1 { font-size:25px; }
+    #turns { grid-template-columns:repeat(2, 1fr); }
+    /* The controls go straight under the 3D megaminx, and the circles after them */
+    main { display:flex; flex-direction:column; }
+    main > a { align-self:start; }
+    .views { display:contents; }
+    #circles { order:1; margin-top:18px; }
+    h2, #turns, .hint, #device { order:2; }
+    #status { min-height:58px; }
+    label { margin-left:0; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <a href="./">megaminx-rl</a>
+  <h1>Scramble the megaminx, and the network solves it</h1>
+  <p class="lead">Press Scramble or turn it yourself, then press Start.</p>
+
+  <div class="views">
+    <canvas id="circles" role="img" aria-label="The megaminx as twelve circles. The buttons below turn it too."></canvas>
+    <canvas id="solid" role="img" aria-label="The megaminx in 3D. The buttons below turn it too."></canvas>
+  </div>
+
+  <p id="status" role="status"></p>
+  <div class="bar">
+    <button id="scramble">Scramble</button>
+    <button id="start" disabled>Start</button>
+    <button id="undo">Undo</button>
+    <button id="reset">Reset</button>
+    <label>Speed <input id="speed" type="range" min="1" max="12" step="0.5" value="3"></label>
+  </div>
+  <ol id="plan" aria-label="The network's solution"></ol>
+
+  <h2>Turn it yourself</h2>
+  <div id="turns"></div>
+  <p class="hint">You can also drag a dot along its circle, or a sticker across the 3D megaminx. Drag beside it to
+  look around it. On a keyboard, pick a face with W (white), 1 to 5 (inner), 6 to 0 (outer) or G (grey), and turn it with the
+  left and right arrows. Clockwise means looking straight at the face, so grey, which the circles show from behind, looks reversed there.</p>
+  <p id="device"></p>
+  <noscript>This page needs JavaScript to run the network.</noscript>
+</main>
+<script type="module" src="play/app.js"></script>
+</body>
+</html>

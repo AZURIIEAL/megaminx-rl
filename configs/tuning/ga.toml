@@ -1,0 +1,31 @@
+# Genetic algorithm over the learning rate and the longest training scramble.
+# 8 + 3 x 6 = 26 short runs of 8 minutes, then two final runs of an hour: about 6.5 hours on an RTX 3050,
+# including the time to score each one.
+
+start_from = "circles"   # every member continues from this trained network
+population = 8
+generations = 4
+minutes = 8                   # training time per member
+elites = 2                    # best members carried over unchanged each generation
+tournament = 3                # members compared when choosing each parent
+mutation = 0.3                # how far settings are nudged: about +/-30%
+seed = 0
+
+# Scoring a member: the average solution, keeping few positions open so that good guesses matter
+count = 30
+width = 1024
+
+# The winner's settings and the normal ones both train this long, then are compared on new scrambles
+final_minutes = 60
+test_count = 100
+test_width = 4096
+
+# The normal settings. The first generation includes them; the rest start at random.
+[settings]
+lr = 5e-4
+max_turns = 45
+
+# Allowed range of each setting
+[ranges]
+lr = [2e-5, 2e-3]
+max_turns = [25, 80]

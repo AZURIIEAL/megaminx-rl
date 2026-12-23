@@ -1,0 +1,740 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="470" viewBox="0 0 880 470" role="img" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif">
+<title>Beam search on a real scramble: where the winning path ranked among the 4,096 positions kept at each turn</title>
+<style>
+@keyframes a0{0.000%{opacity:0}2.128%{opacity:0}2.638%{opacity:1}97.872%{opacity:1}99.574%{opacity:0}100.000%{opacity:0}}.a0{animation:a0 23.5s linear infinite}
+@keyframes a1{0.000%{opacity:0}2.128%{opacity:1}2.849%{opacity:0}100.000%{opacity:0}}.a1{animation:a1 23.5s step-end infinite}
+@keyframes a2{0.000%{opacity:0}2.849%{opacity:0}3.360%{opacity:1}97.872%{opacity:1}99.574%{opacity:0}100.000%{opacity:0}}.a2{animation:a2 23.5s linear infinite}
+@keyframes a3{0.000%{opacity:0}2.849%{opacity:1}3.570%{opacity:0}100.000%{opacity:0}}.a3{animation:a3 23.5s step-end infinite}
+@keyframes a4{0.000%{opacity:0}3.570%{opacity:0}4.081%{opacity:1}97.872%{opacity:1}99.574%{opacity:0}100.000%{opacity:0}}.a4{animation:a4 23.5s linear infinite}
+@keyframes a5{0.000%{opacity:0}3.570%{opacity:1}4.291%{opacity:0}100.000%{opacity:0}}.a5{animation:a5 23.5s step-end infinite}
+@keyframes a6{0.000%{opacity:0}4.291%{opacity:0}4.802%{opacity:1}97.872%{opacity:1}99.574%{opacity:0}100.000%{opacity:0}}.a6{animation:a6 23.5s linear infinite}
+@keyframes a7{0.000%{opacity:0}4.291%{opacity:1}5.013%{opacity:0}100.000%{opacity:0}}.a7{animation:a7 23.5s step-end infinite}
+@keyframes a8{0.000%{opacity:0}5.013%{opacity:0}5.523%{opacity:1}97.872%{opacity:1}99.574%{opacity:0}100.000%{opacity:0}}.a8{animation:a8 23.5s linear infinite}
+@keyframes a9{0.000%{opacity:0}5.013%{opacity:1}5.734%{opacity:0}100.000%{opacity:0}}.a9{animation:a9 23.5s step-end infinite}
+@keyframes a10{0.000%{opacity:0}5.734%{opacity:0}6.245%{opacity:1}97.872%{opacity:1}99.574%{opacity:0}100.000%{opacity:0}}.a10{animation:a10 23.5s linear infinite}
+@keyframes a11{0.000%{opacity:0}5.734%{opacity:1}6.455%{opacity:0}100.000%{opacity:0}}.a11{animation:a11 23.5s step-end infinite}
+@keyframes a12{0.000%{opacity:0}6.455%{opacity:0}6.966%{opacity:1}97.872%{opacity:1}99.574%{opacity:0}100.000%{opacity:0}}.a12{animation:a12 23.5s linear infinite}
+@keyframes a13{0.000%{opacity:0}6.455%{opacity:1}7.176%{opacity:0}100.000%{opacity:0}}.a13{animation:a13 23.5s step-end infinite}
+@keyframes a14{0.000%{opacity:0}7.176%{opacity:0}7.687%{opacity:1}97.872%{opacity:1}99.574%{opacity:0}100.000%{opacity:0}}.a14{animation:a14 23.5s linear infinite}
+@keyframes a15{0.000%{opacity:0}7.176%{opacity:1}7.898%{opacity:0}100.000%{opacity:0}}.a15{animation:a15 23.5s step-end infinite}
+@keyframes a16{0.000%{opacity:0}7.898%{opacity:0}8.408%{opacity:1}97.872%{opacity:1}99.574%{opacity:0}100.000%{opacity:0}}.a16{animation:a16 23.5s linear infinite}
+@keyframes a17{0.000%{opacity:0}7.898%{opacity:1}8.619%{opacity:0}100.000%{opacity:0}}.a17{animation:a17 23.5s step-end infinite}
+@keyframes a18{0.000%{opacity:0}8.619%{opacity:0}9.129%{opacity:1}97.872%{opacity:1}99.574%{opacity:0}100.000%{opacity:0}}.a18{animation:a18 23.5s linear infinite}
+@keyframes a19{0.000%{opacity:0}8.619%{opacity:1}9.340%{opacity:0}100.000%{opacity:0}}.a19{animation:a19 23.5s step-end infinite}
+@keyframes a20{0.000%{opacity:0}9.340%{opacity:0}9.851%{opacity:1}97.872%{opacity:1}99.574%{opacity:0}100.000%{opacity:0}}.a20{animation:a20 23.5s linear infinite}
+@keyframes a21{0.000%{opacity:0}9.340%{opacity:1}10.061%{opacity:0}100.000%{opacity:0}}.a21{animation:a21 23.5s step-end infinite}
+@keyframes a22{0.000%{opacity:0}10.061%{opacity:0}10.572%{opacity:1}97.872%{opacity:1}99.574%{opacity:0}100.000%{opacity:0}}.a22{animation:a22 23.5s linear infinite}
+@keyframes a23{0.000%{opacity:0}10.061%{opacity:1}10.783%{opacity:0}100.000%{opacity:0}}.a23{animation:a23 23.5s step-end infinite}
+@keyframes a24{0.000%{opacity:0}10.783%{opacity:0}11.293%{opacity:1}97.872%{opacity:1}99.574%{opacity:0}100.000%{opacity:0}}.a24{animation:a24 23.5s linear infinite}
+@keyframes a25{0.000%{opacity:0}10.783%{opacity:1}11.504%{opacity:0}100.000%{opacity:0}}.a25{animation:a25 23.5s step-end infinite}
+@keyframes a26{0.000%{opacity:0}11.504%{opacity:0}12.014%{opacity:1}97.872%{opacity:1}99.574%{opacity:0}100.000%{opacity:0}}.a26{animation:a26 23.5s linear infinite}
+@keyframes a27{0.000%{opacity:0}11.504%{opacity:1}12.225%{opacity:0}100.000%{opacity:0}}.a27{animation:a27 23.5s step-end infinite}
+@keyframes a28{0.000%{opacity:0}12.225%{opacity:0}12.736%{opacity:1}97.872%{opacity:1}99.574%{opacity:0}100.000%{opacity:0}}.a28{animation:a28 23.5s linear infinite}
+@keyframes a29{0.000%{opacity:0}12.225%{opacity:1}12.946%{opacity:0}100.000%{opacity:0}}.a29{animation:a29 23.5s step-end infinite}
+@keyframes a30{0.000%{opacity:0}12.946%{opacity:0}13.457%{opacity:1}97.872%{opacity:1}99.574%{opacity:0}100.000%{opacity:0}}.a30{animation:a30 23.5s linear infinite}
+@keyframes a31{0.000%{opacity:0}12.946%{opacity:1}13.668%{opacity:0}100.000%{opacity:0}}.a31{animation:a31 23.5s step-end infinite}
+@keyframes a32{0.000%{opacity:0}13.668%{opacity:0}14.178%{opacity:1}97.872%{opacity:1}99.574%{opacity:0}100.000%{opacity:0}}.a32{animation:a32 23.5s linear infinite}
+@keyframes a33{0.000%{opacity:0}13.668%{opacity:1}14.389%{opacity:0}100.000%{opacity:0}}.a33{animation:a33 23.5s step-end infinite}
+@keyframes a34{0.000%{opacity:0}14.389%{opacity:0}14.899%{opacity:1}97.872%{opacity:1}99.574%{opacity:0}100.000%{opacity:0}}.a34{animation:a34 23.5s linear infinite}
+@keyframes a35{0.000%{opacity:0}14.389%{opacity:1}15.110%{opacity:0}100.000%{opacity:0}}.a35{animation:a35 23.5s step-end infinite}
+@keyframes a36{0.000%{opacity:0}15.110%{opacity:0}15.621%{opacity:1}97.872%{opacity:1}99.574%{opacity:0}100.000%{opacity:0}}.a36{animation:a36 23.5s linear infinite}
+@keyframes a37{0.000%{opacity:0}15.110%{opacity:1}15.831%{opacity:0}100.000%{opacity:0}}.a37{animation:a37 23.5s step-end infinite}
+@keyframes a38{0.000%{opacity:0}15.831%{opacity:0}16.342%{opacity:1}97.872%{opacity:1}99.574%{opacity:0}100.000%{opacity:0}}.a38{animation:a38 23.5s linear infinite}
+@keyframes a39{0.000%{opacity:0}15.831%{opacity:1}16.552%{opacity:0}100.000%{opacity:0}}.a39{animation:a39 23.5s step-end infinite}
+@keyframes a40{0.000%{opacity:0}16.552%{opacity:0}17.063%{opacity:1}97.872%{opacity:1}99.574%{opacity:0}100.000%{opacity:0}}.a40{animation:a40 23.5s linear infinite}
+@keyframes a41{0.000%{opacity:0}16.552%{opacity:1}17.274%{opacity:0}100.000%{opacity:0}}.a41{animation:a41 23.5s step-end infinite}
+@keyframes a42{0.000%{opacity:0}17.274%{opacity:0}17.784%{opacity:1}97.872%{opacity:1}99.574%{opacity:0}100.000%{opacity:0}}.a42{animation:a42 23.5s linear infinite}
+@keyframes a43{0.000%{opacity:0}17.274%{opacity:1}17.995%{opacity:0}100.000%{opacity:0}}.a43{animation:a43 23.5s step-end infinite}
+@keyframes a44{0.000%{opacity:0}17.995%{opacity:0}18.506%{opacity:1}97.872%{opacity:1}99.574%{opacity:0}100.000%{opacity:0}}.a44{animation:a44 23.5s linear infinite}
+@keyframes a45{0.000%{opacity:0}17.995%{opacity:1}18.716%{opacity:0}100.000%{opacity:0}}.a45{animation:a45 23.5s step-end infinite}
+@keyframes a46{0.000%{opacity:0}18.716%{opacity:0}19.227%{opacity:1}97.872%{opacity:1}99.574%{opacity:0}100.000%{opacity:0}}.a46{animation:a46 23.5s linear infinite}
+@keyframes a47{0.000%{opacity:0}18.716%{opacity:1}19.437%{opacity:0}100.000%{opacity:0}}.a47{animation:a47 23.5s step-end infinite}
+@keyframes a48{0.000%{opacity:0}19.437%{opacity:0}19.948%{opacity:1}97.872%{opacity:1}99.574%{opacity:0}100.000%{opacity:0}}.a48{animation:a48 23.5s linear infinite}
+@keyframes a49{0.000%{opacity:0}19.437%{opacity:1}20.159%{opacity:0}100.000%{opacity:0}}.a49{animation:a49 23.5s step-end infinite}
+@keyframes a50{0.000%{opacity:0}20.159%{opacity:0}20.669%{opacity:1}97.872%{opacity:1}99.574%{opacity:0}100.000%{opacity:0}}.a50{animation:a50 23.5s linear infinite}
+@keyframes a51{0.000%{opacity:0}20.159%{opacity:1}20.880%{opacity:0}100.000%{opacity:0}}.a51{animation:a51 23.5s step-end infinite}
+@keyframes a52{0.000%{opacity:0}20.880%{opacity:0}21.391%{opacity:1}97.872%{opacity:1}99.574%{opacity:0}100.000%{opacity:0}}.a52{animation:a52 23.5s linear infinite}
+@keyframes a53{0.000%{opacity:0}20.880%{opacity:1}21.601%{opacity:0}100.000%{opacity:0}}.a53{animation:a53 23.5s step-end infinite}
+@keyframes a54{0.000%{opacity:0}21.601%{opacity:0}22.112%{opacity:1}97.872%{opacity:1}99.574%{opacity:0}100.000%{opacity:0}}.a54{animation:a54 23.5s linear infinite}
+@keyframes a55{0.000%{opacity:0}21.601%{opacity:1}22.322%{opacity:0}100.000%{opacity:0}}.a55{animation:a55 23.5s step-end infinite}
+@keyframes a56{0.000%{opacity:0}22.322%{opacity:0}22.833%{opacity:1}97.872%{opacity:1}99.574%{opacity:0}100.000%{opacity:0}}.a56{animation:a56 23.5s linear infinite}
+@keyframes a57{0.000%{opacity:0}22.322%{opacity:1}23.044%{opacity:0}100.000%{opacity:0}}.a57{animation:a57 23.5s step-end infinite}
+@keyframes a58{0.000%{opacity:0}23.044%{opacity:0}23.554%{opacity:1}97.872%{opacity:1}99.574%{opacity:0}100.000%{opacity:0}}.a58{animation:a58 23.5s linear infinite}
+@keyframes a59{0.000%{opacity:0}23.044%{opacity:1}23.765%{opacity:0}100.000%{opacity:0}}.a59{animation:a59 23.5s step-end infinite}
+@keyframes a60{0.000%{opacity:0}23.765%{opacity:0}24.276%{opacity:1}97.872%{opacity:1}99.574%{opacity:0}100.000%{opacity:0}}.a60{animation:a60 23.5s linear infinite}
+@keyframes a61{0.000%{opacity:0}23.765%{opacity:1}24.486%{opacity:0}100.000%{opacity:0}}.a61{animation:a61 23.5s step-end infinite}
+@keyframes a62{0.000%{opacity:0}24.486%{opacity:0}24.997%{opacity:1}97.872%{opacity:1}99.574%{opacity:0}100.000%{opacity:0}}.a62{animation:a62 23.5s linear infinite}
+@keyframes a63{0.000%{opacity:0}24.486%{opacity:1}25.207%{opacity:0}100.000%{opacity:0}}.a63{animation:a63 23.5s step-end infinite}
+@keyframes a64{0.000%{opacity:0}25.207%{opacity:0}25.718%{opacity:1}97.872%{opacity:1}99.574%{opacity:0}100.000%{opacity:0}}.a64{animation:a64 23.5s linear infinite}
+@keyframes a65{0.000%{opacity:0}25.207%{opacity:1}25.929%{opacity:0}100.000%{opacity:0}}.a65{animation:a65 23.5s step-end infinite}
+@keyframes a66{0.000%{opacity:0}25.929%{opacity:0}26.439%{opacity:1}97.872%{opacity:1}99.574%{opacity:0}100.000%{opacity:0}}.a66{animation:a66 23.5s linear infinite}
+@keyframes a67{0.000%{opacity:0}25.929%{opacity:1}26.650%{opacity:0}100.000%{opacity:0}}.a67{animation:a67 23.5s step-end infinite}
+@keyframes a68{0.000%{opacity:0}26.650%{opacity:0}27.160%{opacity:1}97.872%{opacity:1}99.574%{opacity:0}100.000%{opacity:0}}.a68{animation:a68 23.5s linear infinite}
+@keyframes a69{0.000%{opacity:0}26.650%{opacity:1}27.371%{opacity:0}100.000%{opacity:0}}.a69{animation:a69 23.5s step-end infinite}
+@keyframes a70{0.000%{opacity:0}27.371%{opacity:0}27.882%{opacity:1}97.872%{opacity:1}99.574%{opacity:0}100.000%{opacity:0}}.a70{animation:a70 23.5s linear infinite}
+@keyframes a71{0.000%{opacity:0}27.371%{opacity:1}28.092%{opacity:0}100.000%{opacity:0}}.a71{animation:a71 23.5s step-end infinite}
+@keyframes a72{0.000%{opacity:0}28.092%{opacity:0}28.603%{opacity:1}97.872%{opacity:1}99.574%{opacity:0}100.000%{opacity:0}}.a72{animation:a72 23.5s linear infinite}
+@keyframes a73{0.000%{opacity:0}28.092%{opacity:1}28.814%{opacity:0}100.000%{opacity:0}}.a73{animation:a73 23.5s step-end infinite}
+@keyframes a74{0.000%{opacity:0}28.814%{opacity:0}29.324%{opacity:1}97.872%{opacity:1}99.574%{opacity:0}100.000%{opacity:0}}.a74{animation:a74 23.5s linear infinite}
+@keyframes a75{0.000%{opacity:0}28.814%{opacity:1}29.535%{opacity:0}100.000%{opacity:0}}.a75{animation:a75 23.5s step-end infinite}
+@keyframes a76{0.000%{opacity:0}29.535%{opacity:0}30.045%{opacity:1}97.872%{opacity:1}99.574%{opacity:0}100.000%{opacity:0}}.a76{animation:a76 23.5s linear infinite}
+@keyframes a77{0.000%{opacity:0}29.535%{opacity:1}30.256%{opacity:0}100.000%{opacity:0}}.a77{animation:a77 23.5s step-end infinite}
+@keyframes a78{0.000%{opacity:0}30.256%{opacity:0}30.767%{opacity:1}97.872%{opacity:1}99.574%{opacity:0}100.000%{opacity:0}}.a78{animation:a78 23.5s linear infinite}
+@keyframes a79{0.000%{opacity:0}30.256%{opacity:1}30.977%{opacity:0}100.000%{opacity:0}}.a79{animation:a79 23.5s step-end infinite}
+@keyframes a80{0.000%{opacity:0}30.977%{opacity:0}31.488%{opacity:1}97.872%{opacity:1}99.574%{opacity:0}100.000%{opacity:0}}.a80{animation:a80 23.5s linear infinite}
+@keyframes a81{0.000%{opacity:0}30.977%{opacity:1}31.699%{opacity:0}100.000%{opacity:0}}.a81{animation:a81 23.5s step-end infinite}
+@keyframes a82{0.000%{opacity:0}31.699%{opacity:0}32.209%{opacity:1}97.872%{opacity:1}99.574%{opacity:0}100.000%{opacity:0}}.a82{animation:a82 23.5s linear infinite}
+@keyframes a83{0.000%{opacity:0}31.699%{opacity:1}32.420%{opacity:0}100.000%{opacity:0}}.a83{animation:a83 23.5s step-end infinite}
+@keyframes a84{0.000%{opacity:0}32.420%{opacity:0}32.930%{opacity:1}97.872%{opacity:1}99.574%{opacity:0}100.000%{opacity:0}}.a84{animation:a84 23.5s linear infinite}
+@keyframes a85{0.000%{opacity:0}32.420%{opacity:1}33.141%{opacity:0}100.000%{opacity:0}}.a85{animation:a85 23.5s step-end infinite}
+@keyframes a86{0.000%{opacity:0}33.141%{opacity:0}33.652%{opacity:1}97.872%{opacity:1}99.574%{opacity:0}100.000%{opacity:0}}.a86{animation:a86 23.5s linear infinite}
+@keyframes a87{0.000%{opacity:0}33.141%{opacity:1}33.862%{opacity:0}100.000%{opacity:0}}.a87{animation:a87 23.5s step-end infinite}
+@keyframes a88{0.000%{opacity:0}33.862%{opacity:0}34.373%{opacity:1}97.872%{opacity:1}99.574%{opacity:0}100.000%{opacity:0}}.a88{animation:a88 23.5s linear infinite}
+@keyframes a89{0.000%{opacity:0}33.862%{opacity:1}34.583%{opacity:0}100.000%{opacity:0}}.a89{animation:a89 23.5s step-end infinite}
+@keyframes a90{0.000%{opacity:0}34.583%{opacity:0}35.094%{opacity:1}97.872%{opacity:1}99.574%{opacity:0}100.000%{opacity:0}}.a90{animation:a90 23.5s linear infinite}
+@keyframes a91{0.000%{opacity:0}34.583%{opacity:1}35.305%{opacity:0}100.000%{opacity:0}}.a91{animation:a91 23.5s step-end infinite}
+@keyframes a92{0.000%{opacity:0}35.305%{opacity:0}35.815%{opacity:1}97.872%{opacity:1}99.574%{opacity:0}100.000%{opacity:0}}.a92{animation:a92 23.5s linear infinite}
+@keyframes a93{0.000%{opacity:0}35.305%{opacity:1}36.026%{opacity:0}100.000%{opacity:0}}.a93{animation:a93 23.5s step-end infinite}
+@keyframes a94{0.000%{opacity:0}36.026%{opacity:0}36.537%{opacity:1}97.872%{opacity:1}99.574%{opacity:0}100.000%{opacity:0}}.a94{animation:a94 23.5s linear infinite}
+@keyframes a95{0.000%{opacity:0}36.026%{opacity:1}36.747%{opacity:0}100.000%{opacity:0}}.a95{animation:a95 23.5s step-end infinite}
+@keyframes a96{0.000%{opacity:0}36.747%{opacity:0}37.258%{opacity:1}97.872%{opacity:1}99.574%{opacity:0}100.000%{opacity:0}}.a96{animation:a96 23.5s linear infinite}
+@keyframes a97{0.000%{opacity:0}36.747%{opacity:1}37.468%{opacity:0}100.000%{opacity:0}}.a97{animation:a97 23.5s step-end infinite}
+@keyframes a98{0.000%{opacity:0}37.468%{opacity:0}37.979%{opacity:1}97.872%{opacity:1}99.574%{opacity:0}100.000%{opacity:0}}.a98{animation:a98 23.5s linear infinite}
+@keyframes a99{0.000%{opacity:0}37.468%{opacity:1}38.190%{opacity:0}100.000%{opacity:0}}.a99{animation:a99 23.5s step-end infinite}
+@keyframes a100{0.000%{opacity:0}38.190%{opacity:0}38.700%{opacity:1}97.872%{opacity:1}99.574%{opacity:0}100.000%{opacity:0}}.a100{animation:a100 23.5s linear infinite}
+@keyframes a101{0.000%{opacity:0}38.190%{opacity:1}38.911%{opacity:0}100.000%{opacity:0}}.a101{animation:a101 23.5s step-end infinite}
+@keyframes a102{0.000%{opacity:0}38.911%{opacity:0}39.422%{opacity:1}97.872%{opacity:1}99.574%{opacity:0}100.000%{opacity:0}}.a102{animation:a102 23.5s linear infinite}
+@keyframes a103{0.000%{opacity:0}38.911%{opacity:1}39.632%{opacity:0}100.000%{opacity:0}}.a103{animation:a103 23.5s step-end infinite}
+@keyframes a104{0.000%{opacity:0}39.632%{opacity:0}40.143%{opacity:1}97.872%{opacity:1}99.574%{opacity:0}100.000%{opacity:0}}.a104{animation:a104 23.5s linear infinite}
+@keyframes a105{0.000%{opacity:0}39.632%{opacity:1}40.353%{opacity:0}100.000%{opacity:0}}.a105{animation:a105 23.5s step-end infinite}
+@keyframes a106{0.000%{opacity:0}40.353%{opacity:0}40.864%{opacity:1}97.872%{opacity:1}99.574%{opacity:0}100.000%{opacity:0}}.a106{animation:a106 23.5s linear infinite}
+@keyframes a107{0.000%{opacity:0}40.353%{opacity:1}41.075%{opacity:0}100.000%{opacity:0}}.a107{animation:a107 23.5s step-end infinite}
+@keyframes a108{0.000%{opacity:0}41.075%{opacity:0}41.585%{opacity:1}97.872%{opacity:1}99.574%{opacity:0}100.000%{opacity:0}}.a108{animation:a108 23.5s linear infinite}
+@keyframes a109{0.000%{opacity:0}41.075%{opacity:1}41.796%{opacity:0}100.000%{opacity:0}}.a109{animation:a109 23.5s step-end infinite}
+@keyframes a110{0.000%{opacity:0}41.796%{opacity:0}42.307%{opacity:1}97.872%{opacity:1}99.574%{opacity:0}100.000%{opacity:0}}.a110{animation:a110 23.5s linear infinite}
+@keyframes a111{0.000%{opacity:0}41.796%{opacity:1}42.517%{opacity:0}100.000%{opacity:0}}.a111{animation:a111 23.5s step-end infinite}
+@keyframes a112{0.000%{opacity:0}42.517%{opacity:0}43.028%{opacity:1}97.872%{opacity:1}99.574%{opacity:0}100.000%{opacity:0}}.a112{animation:a112 23.5s linear infinite}
+@keyframes a113{0.000%{opacity:0}42.517%{opacity:1}43.238%{opacity:0}100.000%{opacity:0}}.a113{animation:a113 23.5s step-end infinite}
+@keyframes a114{0.000%{opacity:0}43.238%{opacity:0}43.749%{opacity:1}97.872%{opacity:1}99.574%{opacity:0}100.000%{opacity:0}}.a114{animation:a114 23.5s linear infinite}
+@keyframes a115{0.000%{opacity:0}43.238%{opacity:1}43.960%{opacity:0}100.000%{opacity:0}}.a115{animation:a115 23.5s step-end infinite}
+@keyframes a116{0.000%{opacity:0}43.960%{opacity:0}44.470%{opacity:1}97.872%{opacity:1}99.574%{opacity:0}100.000%{opacity:0}}.a116{animation:a116 23.5s linear infinite}
+@keyframes a117{0.000%{opacity:0}43.960%{opacity:1}44.681%{opacity:0}100.000%{opacity:0}}.a117{animation:a117 23.5s step-end infinite}
+@keyframes a118{0.000%{opacity:0}44.681%{opacity:0}45.191%{opacity:1}97.872%{opacity:1}99.574%{opacity:0}100.000%{opacity:0}}.a118{animation:a118 23.5s linear infinite}
+@keyframes a119{0.000%{opacity:0}44.681%{opacity:1}45.402%{opacity:0}100.000%{opacity:0}}.a119{animation:a119 23.5s step-end infinite}
+@keyframes a120{0.000%{opacity:0}45.402%{opacity:0}45.913%{opacity:1}97.872%{opacity:1}99.574%{opacity:0}100.000%{opacity:0}}.a120{animation:a120 23.5s linear infinite}
+@keyframes a121{0.000%{opacity:0}45.402%{opacity:1}46.123%{opacity:0}100.000%{opacity:0}}.a121{animation:a121 23.5s step-end infinite}
+@keyframes a122{0.000%{opacity:0}46.123%{opacity:0}46.634%{opacity:1}97.872%{opacity:1}99.574%{opacity:0}100.000%{opacity:0}}.a122{animation:a122 23.5s linear infinite}
+@keyframes a123{0.000%{opacity:0}46.123%{opacity:1}46.845%{opacity:0}100.000%{opacity:0}}.a123{animation:a123 23.5s step-end infinite}
+@keyframes a124{0.000%{opacity:0}46.845%{opacity:0}47.355%{opacity:1}97.872%{opacity:1}99.574%{opacity:0}100.000%{opacity:0}}.a124{animation:a124 23.5s linear infinite}
+@keyframes a125{0.000%{opacity:0}46.845%{opacity:1}47.566%{opacity:0}100.000%{opacity:0}}.a125{animation:a125 23.5s step-end infinite}
+@keyframes a126{0.000%{opacity:0}47.566%{opacity:0}48.076%{opacity:1}97.872%{opacity:1}99.574%{opacity:0}100.000%{opacity:0}}.a126{animation:a126 23.5s linear infinite}
+@keyframes a127{0.000%{opacity:0}47.566%{opacity:1}48.287%{opacity:0}100.000%{opacity:0}}.a127{animation:a127 23.5s step-end infinite}
+@keyframes a128{0.000%{opacity:0}48.287%{opacity:0}48.798%{opacity:1}97.872%{opacity:1}99.574%{opacity:0}100.000%{opacity:0}}.a128{animation:a128 23.5s linear infinite}
+@keyframes a129{0.000%{opacity:0}48.287%{opacity:1}49.008%{opacity:0}100.000%{opacity:0}}.a129{animation:a129 23.5s step-end infinite}
+@keyframes a130{0.000%{opacity:0}49.008%{opacity:0}49.519%{opacity:1}97.872%{opacity:1}99.574%{opacity:0}100.000%{opacity:0}}.a130{animation:a130 23.5s linear infinite}
+@keyframes a131{0.000%{opacity:0}49.008%{opacity:1}49.730%{opacity:0}100.000%{opacity:0}}.a131{animation:a131 23.5s step-end infinite}
+@keyframes a132{0.000%{opacity:0}49.730%{opacity:0}50.240%{opacity:1}97.872%{opacity:1}99.574%{opacity:0}100.000%{opacity:0}}.a132{animation:a132 23.5s linear infinite}
+@keyframes a133{0.000%{opacity:0}49.730%{opacity:1}50.451%{opacity:0}100.000%{opacity:0}}.a133{animation:a133 23.5s step-end infinite}
+@keyframes a134{0.000%{opacity:0}50.451%{opacity:0}50.961%{opacity:1}97.872%{opacity:1}99.574%{opacity:0}100.000%{opacity:0}}.a134{animation:a134 23.5s linear infinite}
+@keyframes a135{0.000%{opacity:0}50.451%{opacity:1}51.172%{opacity:0}100.000%{opacity:0}}.a135{animation:a135 23.5s step-end infinite}
+@keyframes a136{0.000%{opacity:0}51.172%{opacity:0}51.683%{opacity:1}97.872%{opacity:1}99.574%{opacity:0}100.000%{opacity:0}}.a136{animation:a136 23.5s linear infinite}
+@keyframes a137{0.000%{opacity:0}51.172%{opacity:1}51.893%{opacity:0}100.000%{opacity:0}}.a137{animation:a137 23.5s step-end infinite}
+@keyframes a138{0.000%{opacity:0}51.893%{opacity:0}52.404%{opacity:1}97.872%{opacity:1}99.574%{opacity:0}100.000%{opacity:0}}.a138{animation:a138 23.5s linear infinite}
+@keyframes a139{0.000%{opacity:0}51.893%{opacity:1}52.614%{opacity:0}100.000%{opacity:0}}.a139{animation:a139 23.5s step-end infinite}
+@keyframes a140{0.000%{opacity:0}52.614%{opacity:0}53.125%{opacity:1}97.872%{opacity:1}99.574%{opacity:0}100.000%{opacity:0}}.a140{animation:a140 23.5s linear infinite}
+@keyframes a141{0.000%{opacity:0}52.614%{opacity:1}53.336%{opacity:0}100.000%{opacity:0}}.a141{animation:a141 23.5s step-end infinite}
+@keyframes a142{0.000%{opacity:0}53.336%{opacity:0}53.846%{opacity:1}97.872%{opacity:1}99.574%{opacity:0}100.000%{opacity:0}}.a142{animation:a142 23.5s linear infinite}
+@keyframes a143{0.000%{opacity:0}53.336%{opacity:1}54.057%{opacity:0}100.000%{opacity:0}}.a143{animation:a143 23.5s step-end infinite}
+@keyframes a144{0.000%{opacity:0}54.057%{opacity:0}54.568%{opacity:1}97.872%{opacity:1}99.574%{opacity:0}100.000%{opacity:0}}.a144{animation:a144 23.5s linear infinite}
+@keyframes a145{0.000%{opacity:0}54.057%{opacity:1}54.778%{opacity:0}100.000%{opacity:0}}.a145{animation:a145 23.5s step-end infinite}
+@keyframes a146{0.000%{opacity:0}54.778%{opacity:0}55.289%{opacity:1}97.872%{opacity:1}99.574%{opacity:0}100.000%{opacity:0}}.a146{animation:a146 23.5s linear infinite}
+@keyframes a147{0.000%{opacity:0}54.778%{opacity:1}55.499%{opacity:0}100.000%{opacity:0}}.a147{animation:a147 23.5s step-end infinite}
+@keyframes a148{0.000%{opacity:0}55.499%{opacity:0}56.010%{opacity:1}97.872%{opacity:1}99.574%{opacity:0}100.000%{opacity:0}}.a148{animation:a148 23.5s linear infinite}
+@keyframes a149{0.000%{opacity:0}55.499%{opacity:1}56.221%{opacity:0}100.000%{opacity:0}}.a149{animation:a149 23.5s step-end infinite}
+@keyframes a150{0.000%{opacity:0}56.221%{opacity:0}56.731%{opacity:1}97.872%{opacity:1}99.574%{opacity:0}100.000%{opacity:0}}.a150{animation:a150 23.5s linear infinite}
+@keyframes a151{0.000%{opacity:0}56.221%{opacity:1}56.942%{opacity:0}100.000%{opacity:0}}.a151{animation:a151 23.5s step-end infinite}
+@keyframes a152{0.000%{opacity:0}56.942%{opacity:0}57.453%{opacity:1}97.872%{opacity:1}99.574%{opacity:0}100.000%{opacity:0}}.a152{animation:a152 23.5s linear infinite}
+@keyframes a153{0.000%{opacity:0}56.942%{opacity:1}57.663%{opacity:0}100.000%{opacity:0}}.a153{animation:a153 23.5s step-end infinite}
+@keyframes a154{0.000%{opacity:0}57.663%{opacity:0}58.174%{opacity:1}97.872%{opacity:1}99.574%{opacity:0}100.000%{opacity:0}}.a154{animation:a154 23.5s linear infinite}
+@keyframes a155{0.000%{opacity:0}57.663%{opacity:1}58.384%{opacity:0}100.000%{opacity:0}}.a155{animation:a155 23.5s step-end infinite}
+@keyframes a156{0.000%{opacity:0}58.384%{opacity:0}58.895%{opacity:1}97.872%{opacity:1}99.574%{opacity:0}100.000%{opacity:0}}.a156{animation:a156 23.5s linear infinite}
+@keyframes a157{0.000%{opacity:0}58.384%{opacity:1}59.106%{opacity:0}100.000%{opacity:0}}.a157{animation:a157 23.5s step-end infinite}
+@keyframes a158{0.000%{opacity:0}59.106%{opacity:0}59.616%{opacity:1}97.872%{opacity:1}99.574%{opacity:0}100.000%{opacity:0}}.a158{animation:a158 23.5s linear infinite}
+@keyframes a159{0.000%{opacity:0}59.106%{opacity:1}59.827%{opacity:0}100.000%{opacity:0}}.a159{animation:a159 23.5s step-end infinite}
+@keyframes a160{0.000%{opacity:0}59.827%{opacity:0}60.338%{opacity:1}97.872%{opacity:1}99.574%{opacity:0}100.000%{opacity:0}}.a160{animation:a160 23.5s linear infinite}
+@keyframes a161{0.000%{opacity:0}59.827%{opacity:1}60.548%{opacity:0}100.000%{opacity:0}}.a161{animation:a161 23.5s step-end infinite}
+@keyframes a162{0.000%{opacity:0}60.548%{opacity:0}61.059%{opacity:1}97.872%{opacity:1}99.574%{opacity:0}100.000%{opacity:0}}.a162{animation:a162 23.5s linear infinite}
+@keyframes a163{0.000%{opacity:0}60.548%{opacity:1}61.269%{opacity:0}100.000%{opacity:0}}.a163{animation:a163 23.5s step-end infinite}
+@keyframes a164{0.000%{opacity:0}61.269%{opacity:0}61.780%{opacity:1}97.872%{opacity:1}99.574%{opacity:0}100.000%{opacity:0}}.a164{animation:a164 23.5s linear infinite}
+@keyframes a165{0.000%{opacity:0}61.269%{opacity:1}61.991%{opacity:0}100.000%{opacity:0}}.a165{animation:a165 23.5s step-end infinite}
+@keyframes a166{0.000%{opacity:0}61.991%{opacity:0}62.501%{opacity:1}97.872%{opacity:1}99.574%{opacity:0}100.000%{opacity:0}}.a166{animation:a166 23.5s linear infinite}
+@keyframes a167{0.000%{opacity:0}61.991%{opacity:1}62.712%{opacity:0}100.000%{opacity:0}}.a167{animation:a167 23.5s step-end infinite}
+@keyframes a168{0.000%{opacity:0}62.712%{opacity:0}63.223%{opacity:1}97.872%{opacity:1}99.574%{opacity:0}100.000%{opacity:0}}.a168{animation:a168 23.5s linear infinite}
+@keyframes a169{0.000%{opacity:0}62.712%{opacity:1}63.433%{opacity:0}100.000%{opacity:0}}.a169{animation:a169 23.5s step-end infinite}
+@keyframes a170{0.000%{opacity:0}63.433%{opacity:0}63.944%{opacity:1}97.872%{opacity:1}99.574%{opacity:0}100.000%{opacity:0}}.a170{animation:a170 23.5s linear infinite}
+@keyframes a171{0.000%{opacity:0}63.433%{opacity:1}64.154%{opacity:0}100.000%{opacity:0}}.a171{animation:a171 23.5s step-end infinite}
+@keyframes a172{0.000%{opacity:0}64.154%{opacity:0}64.665%{opacity:1}97.872%{opacity:1}99.574%{opacity:0}100.000%{opacity:0}}.a172{animation:a172 23.5s linear infinite}
+@keyframes a173{0.000%{opacity:0}64.154%{opacity:1}64.876%{opacity:0}100.000%{opacity:0}}.a173{animation:a173 23.5s step-end infinite}
+@keyframes a174{0.000%{opacity:0}64.876%{opacity:0}65.386%{opacity:1}97.872%{opacity:1}99.574%{opacity:0}100.000%{opacity:0}}.a174{animation:a174 23.5s linear infinite}
+@keyframes a175{0.000%{opacity:0}64.876%{opacity:1}65.597%{opacity:0}100.000%{opacity:0}}.a175{animation:a175 23.5s step-end infinite}
+@keyframes a176{0.000%{opacity:0}65.597%{opacity:0}66.107%{opacity:1}97.872%{opacity:1}99.574%{opacity:0}100.000%{opacity:0}}.a176{animation:a176 23.5s linear infinite}
+@keyframes a177{0.000%{opacity:0}65.597%{opacity:1}66.318%{opacity:0}100.000%{opacity:0}}.a177{animation:a177 23.5s step-end infinite}
+@keyframes a178{0.000%{opacity:0}66.318%{opacity:0}66.829%{opacity:1}97.872%{opacity:1}99.574%{opacity:0}100.000%{opacity:0}}.a178{animation:a178 23.5s linear infinite}
+@keyframes a179{0.000%{opacity:0}66.318%{opacity:1}67.039%{opacity:0}100.000%{opacity:0}}.a179{animation:a179 23.5s step-end infinite}
+@keyframes a180{0.000%{opacity:0}67.039%{opacity:0}67.550%{opacity:1}97.872%{opacity:1}99.574%{opacity:0}100.000%{opacity:0}}.a180{animation:a180 23.5s linear infinite}
+@keyframes a181{0.000%{opacity:0}67.039%{opacity:1}67.761%{opacity:0}100.000%{opacity:0}}.a181{animation:a181 23.5s step-end infinite}
+@keyframes a182{0.000%{opacity:0}67.761%{opacity:0}68.271%{opacity:1}97.872%{opacity:1}99.574%{opacity:0}100.000%{opacity:0}}.a182{animation:a182 23.5s linear infinite}
+@keyframes a183{0.000%{opacity:0}67.761%{opacity:1}68.482%{opacity:0}100.000%{opacity:0}}.a183{animation:a183 23.5s step-end infinite}
+@keyframes a184{0.000%{opacity:0}68.482%{opacity:0}68.992%{opacity:1}97.872%{opacity:1}99.574%{opacity:0}100.000%{opacity:0}}.a184{animation:a184 23.5s linear infinite}
+@keyframes a185{0.000%{opacity:0}68.482%{opacity:1}69.203%{opacity:0}100.000%{opacity:0}}.a185{animation:a185 23.5s step-end infinite}
+@keyframes a186{0.000%{opacity:0}69.203%{opacity:0}69.714%{opacity:1}97.872%{opacity:1}99.574%{opacity:0}100.000%{opacity:0}}.a186{animation:a186 23.5s linear infinite}
+@keyframes a187{0.000%{opacity:0}69.203%{opacity:1}69.924%{opacity:0}100.000%{opacity:0}}.a187{animation:a187 23.5s step-end infinite}
+@keyframes a188{0.000%{opacity:0}69.924%{opacity:0}70.435%{opacity:1}97.872%{opacity:1}99.574%{opacity:0}100.000%{opacity:0}}.a188{animation:a188 23.5s linear infinite}
+@keyframes a189{0.000%{opacity:0}69.924%{opacity:1}70.646%{opacity:0}100.000%{opacity:0}}.a189{animation:a189 23.5s step-end infinite}
+@keyframes a190{0.000%{opacity:0}70.646%{opacity:0}71.156%{opacity:1}97.872%{opacity:1}99.574%{opacity:0}100.000%{opacity:0}}.a190{animation:a190 23.5s linear infinite}
+@keyframes a191{0.000%{opacity:0}70.646%{opacity:1}71.367%{opacity:0}100.000%{opacity:0}}.a191{animation:a191 23.5s step-end infinite}
+@keyframes a192{0.000%{opacity:0}71.367%{opacity:0}71.877%{opacity:1}97.872%{opacity:1}99.574%{opacity:0}100.000%{opacity:0}}.a192{animation:a192 23.5s linear infinite}
+@keyframes a193{0.000%{opacity:0}71.367%{opacity:1}72.088%{opacity:0}100.000%{opacity:0}}.a193{animation:a193 23.5s step-end infinite}
+@keyframes a194{0.000%{opacity:0}72.088%{opacity:0}72.599%{opacity:1}97.872%{opacity:1}99.574%{opacity:0}100.000%{opacity:0}}.a194{animation:a194 23.5s linear infinite}
+@keyframes a195{0.000%{opacity:0}72.088%{opacity:1}72.809%{opacity:0}100.000%{opacity:0}}.a195{animation:a195 23.5s step-end infinite}
+@keyframes a196{0.000%{opacity:0}72.809%{opacity:0}73.320%{opacity:1}97.872%{opacity:1}99.574%{opacity:0}100.000%{opacity:0}}.a196{animation:a196 23.5s linear infinite}
+@keyframes a197{0.000%{opacity:0}72.809%{opacity:1}73.530%{opacity:0}100.000%{opacity:0}}.a197{animation:a197 23.5s step-end infinite}
+@keyframes a198{0.000%{opacity:0}73.530%{opacity:0}74.041%{opacity:1}97.872%{opacity:1}99.574%{opacity:0}100.000%{opacity:0}}.a198{animation:a198 23.5s linear infinite}
+@keyframes a199{0.000%{opacity:0}73.530%{opacity:1}74.252%{opacity:0}100.000%{opacity:0}}.a199{animation:a199 23.5s step-end infinite}
+@keyframes a200{0.000%{opacity:0}74.252%{opacity:0}74.762%{opacity:1}97.872%{opacity:1}99.574%{opacity:0}100.000%{opacity:0}}.a200{animation:a200 23.5s linear infinite}
+@keyframes a201{0.000%{opacity:0}74.252%{opacity:1}74.973%{opacity:0}100.000%{opacity:0}}.a201{animation:a201 23.5s step-end infinite}
+@keyframes a202{0.000%{opacity:0}74.973%{opacity:0}75.484%{opacity:1}97.872%{opacity:1}99.574%{opacity:0}100.000%{opacity:0}}.a202{animation:a202 23.5s linear infinite}
+@keyframes a203{0.000%{opacity:0}74.973%{opacity:1}75.694%{opacity:0}100.000%{opacity:0}}.a203{animation:a203 23.5s step-end infinite}
+@keyframes a204{0.000%{opacity:0}75.694%{opacity:0}76.205%{opacity:1}97.872%{opacity:1}99.574%{opacity:0}100.000%{opacity:0}}.a204{animation:a204 23.5s linear infinite}
+@keyframes a205{0.000%{opacity:0}75.694%{opacity:1}76.415%{opacity:0}100.000%{opacity:0}}.a205{animation:a205 23.5s step-end infinite}
+@keyframes a206{0.000%{opacity:0}76.415%{opacity:0}76.926%{opacity:1}97.872%{opacity:1}99.574%{opacity:0}100.000%{opacity:0}}.a206{animation:a206 23.5s linear infinite}
+@keyframes a207{0.000%{opacity:0}76.415%{opacity:1}77.137%{opacity:0}100.000%{opacity:0}}.a207{animation:a207 23.5s step-end infinite}
+@keyframes a208{0.000%{opacity:0}77.137%{opacity:0}77.647%{opacity:1}97.872%{opacity:1}99.574%{opacity:0}100.000%{opacity:0}}.a208{animation:a208 23.5s linear infinite}
+@keyframes a209{0.000%{opacity:0}77.137%{opacity:1}77.858%{opacity:0}100.000%{opacity:0}}.a209{animation:a209 23.5s step-end infinite}
+@keyframes a210{0.000%{opacity:0}77.858%{opacity:0}78.369%{opacity:1}97.872%{opacity:1}99.574%{opacity:0}100.000%{opacity:0}}.a210{animation:a210 23.5s linear infinite}
+@keyframes a211{0.000%{opacity:0}77.858%{opacity:1}78.579%{opacity:0}100.000%{opacity:0}}.a211{animation:a211 23.5s step-end infinite}
+@keyframes a212{0.000%{opacity:0}78.579%{opacity:0}79.090%{opacity:1}97.872%{opacity:1}99.574%{opacity:0}100.000%{opacity:0}}.a212{animation:a212 23.5s linear infinite}
+@keyframes a213{0.000%{opacity:0}78.579%{opacity:1}79.300%{opacity:0}100.000%{opacity:0}}.a213{animation:a213 23.5s step-end infinite}
+@keyframes a214{0.000%{opacity:0}79.300%{opacity:0}79.811%{opacity:1}97.872%{opacity:1}99.574%{opacity:0}100.000%{opacity:0}}.a214{animation:a214 23.5s linear infinite}
+@keyframes a215{0.000%{opacity:0}79.300%{opacity:1}80.022%{opacity:0}100.000%{opacity:0}}.a215{animation:a215 23.5s step-end infinite}
+@keyframes a216{0.000%{opacity:0}80.022%{opacity:0}80.532%{opacity:1}97.872%{opacity:1}99.574%{opacity:0}100.000%{opacity:0}}.a216{animation:a216 23.5s linear infinite}
+@keyframes a217{0.000%{opacity:0}80.022%{opacity:1}80.743%{opacity:0}100.000%{opacity:0}}.a217{animation:a217 23.5s step-end infinite}
+@keyframes a218{0.000%{opacity:0}80.743%{opacity:0}81.254%{opacity:1}97.872%{opacity:1}99.574%{opacity:0}100.000%{opacity:0}}.a218{animation:a218 23.5s linear infinite}
+@keyframes a219{0.000%{opacity:0}80.743%{opacity:1}81.464%{opacity:0}100.000%{opacity:0}}.a219{animation:a219 23.5s step-end infinite}
+@keyframes a220{0.000%{opacity:0}81.464%{opacity:0}81.975%{opacity:1}97.872%{opacity:1}99.574%{opacity:0}100.000%{opacity:0}}.a220{animation:a220 23.5s linear infinite}
+@keyframes a221{0.000%{opacity:0}81.464%{opacity:1}82.185%{opacity:0}100.000%{opacity:0}}.a221{animation:a221 23.5s step-end infinite}
+@keyframes a222{0.000%{opacity:0}82.185%{opacity:0}82.696%{opacity:1}97.872%{opacity:1}99.574%{opacity:0}100.000%{opacity:0}}.a222{animation:a222 23.5s linear infinite}
+@keyframes a223{0.000%{opacity:0}82.185%{opacity:1}82.907%{opacity:0}100.000%{opacity:0}}.a223{animation:a223 23.5s step-end infinite}
+@keyframes a224{0.000%{opacity:0}82.907%{opacity:0}83.417%{opacity:1}97.872%{opacity:1}99.574%{opacity:0}100.000%{opacity:0}}.a224{animation:a224 23.5s linear infinite}
+@keyframes a225{0.000%{opacity:0}82.907%{opacity:1}83.628%{opacity:0}100.000%{opacity:0}}.a225{animation:a225 23.5s step-end infinite}
+@keyframes a226{0.000%{opacity:0}83.628%{opacity:0}84.138%{opacity:1}97.872%{opacity:1}99.574%{opacity:0}100.000%{opacity:0}}.a226{animation:a226 23.5s linear infinite}
+@keyframes a227{0.000%{opacity:0}83.628%{opacity:1}84.349%{opacity:0}100.000%{opacity:0}}.a227{animation:a227 23.5s step-end infinite}
+@keyframes a228{0.000%{opacity:0}84.349%{opacity:0}84.860%{opacity:1}97.872%{opacity:1}99.574%{opacity:0}100.000%{opacity:0}}.a228{animation:a228 23.5s linear infinite}
+@keyframes a229{0.000%{opacity:0}84.349%{opacity:1}85.070%{opacity:0}100.000%{opacity:0}}.a229{animation:a229 23.5s step-end infinite}
+@keyframes a230{0.000%{opacity:0}85.070%{opacity:0}85.581%{opacity:1}97.872%{opacity:1}99.574%{opacity:0}100.000%{opacity:0}}.a230{animation:a230 23.5s linear infinite}
+@keyframes a231{0.000%{opacity:0}85.070%{opacity:1}85.792%{opacity:0}100.000%{opacity:0}}.a231{animation:a231 23.5s step-end infinite}
+@keyframes a232{0.000%{opacity:0}85.792%{opacity:0}86.302%{opacity:1}97.872%{opacity:1}99.574%{opacity:0}100.000%{opacity:0}}.a232{animation:a232 23.5s linear infinite}
+@keyframes a233{0.000%{opacity:0}85.792%{opacity:1}86.513%{opacity:0}100.000%{opacity:0}}.a233{animation:a233 23.5s step-end infinite}
+@keyframes a234{0.000%{opacity:0}86.513%{opacity:0}87.023%{opacity:1}97.872%{opacity:1}99.574%{opacity:0}100.000%{opacity:0}}.a234{animation:a234 23.5s linear infinite}
+@keyframes a235{0.000%{opacity:0}86.513%{opacity:1}98.723%{opacity:0}100.000%{opacity:0}}.a235{animation:a235 23.5s step-end infinite}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<rect width="880" height="470" rx="18" fill="#16181f"/>
+<path d="M96 102.0H850" stroke="#30343f"/>
+<path d="M96 168.4H850" stroke="#30343f"/>
+<path d="M96 234.9H850" stroke="#30343f"/>
+<path d="M96 301.3H850" stroke="#30343f"/>
+<path d="M96 342.0H850" stroke="#30343f"/>
+<rect class="a0" opacity="0" x="108.5" y="92" width="5.0" height="260" rx="3" fill="#7cb8ff" fill-opacity=".16"/>
+<rect class="a2" opacity="0" x="114.7" y="92" width="5.0" height="260" rx="3" fill="#7cb8ff" fill-opacity=".16"/>
+<rect class="a4" opacity="0" x="120.9" y="92" width="5.0" height="260" rx="3" fill="#7cb8ff" fill-opacity=".16"/>
+<rect class="a6" opacity="0" x="127.1" y="92" width="5.0" height="260" rx="3" fill="#7cb8ff" fill-opacity=".16"/>
+<rect class="a8" opacity="0" x="133.3" y="92" width="5.0" height="260" rx="3" fill="#7cb8ff" fill-opacity=".16"/>
+<rect class="a10" opacity="0" x="139.5" y="92" width="5.0" height="260" rx="3" fill="#7cb8ff" fill-opacity=".16"/>
+<rect class="a12" opacity="0" x="145.7" y="92" width="5.0" height="260" rx="3" fill="#7cb8ff" fill-opacity=".16"/>
+<rect class="a14" opacity="0" x="151.8" y="92" width="5.0" height="260" rx="3" fill="#7cb8ff" fill-opacity=".16"/>
+<rect class="a16" opacity="0" x="158.0" y="92" width="5.0" height="260" rx="3" fill="#7cb8ff" fill-opacity=".16"/>
+<rect class="a18" opacity="0" x="164.2" y="92" width="5.0" height="260" rx="3" fill="#7cb8ff" fill-opacity=".16"/>
+<rect class="a20" opacity="0" x="170.4" y="92" width="5.0" height="260" rx="3" fill="#7cb8ff" fill-opacity=".16"/>
+<rect class="a22" opacity="0" x="176.6" y="92" width="5.0" height="260" rx="3" fill="#7cb8ff" fill-opacity=".16"/>
+<rect class="a24" opacity="0" x="182.8" y="92" width="5.0" height="260" rx="3" fill="#7cb8ff" fill-opacity=".16"/>
+<rect class="a26" opacity="0" x="189.0" y="92" width="5.0" height="260" rx="3" fill="#7cb8ff" fill-opacity=".16"/>
+<rect class="a28" opacity="0" x="195.2" y="92" width="5.0" height="260" rx="3" fill="#7cb8ff" fill-opacity=".16"/>
+<rect class="a30" opacity="0" x="201.3" y="92" width="5.0" height="260" rx="3" fill="#7cb8ff" fill-opacity=".16"/>
+<rect class="a32" opacity="0" x="207.5" y="92" width="5.0" height="260" rx="3" fill="#7cb8ff" fill-opacity=".16"/>
+<rect class="a34" opacity="0" x="213.7" y="92" width="5.0" height="260" rx="3" fill="#7cb8ff" fill-opacity=".16"/>
+<rect class="a36" opacity="0" x="219.9" y="92" width="5.0" height="260" rx="3" fill="#7cb8ff" fill-opacity=".16"/>
+<rect class="a38" opacity="0" x="226.1" y="92" width="5.0" height="260" rx="3" fill="#7cb8ff" fill-opacity=".16"/>
+<rect class="a40" opacity="0" x="232.3" y="92" width="5.0" height="260" rx="3" fill="#7cb8ff" fill-opacity=".16"/>
+<rect class="a42" opacity="0" x="238.5" y="92" width="5.0" height="260" rx="3" fill="#7cb8ff" fill-opacity=".16"/>
+<rect class="a44" opacity="0" x="244.7" y="92" width="5.0" height="260" rx="3" fill="#7cb8ff" fill-opacity=".16"/>
+<rect class="a46" opacity="0" x="250.8" y="92" width="5.0" height="260" rx="3" fill="#7cb8ff" fill-opacity=".16"/>
+<rect class="a48" opacity="0" x="257.0" y="92" width="5.0" height="260" rx="3" fill="#7cb8ff" fill-opacity=".16"/>
+<rect class="a50" opacity="0" x="263.2" y="92" width="5.0" height="260" rx="3" fill="#7cb8ff" fill-opacity=".16"/>
+<rect class="a52" opacity="0" x="269.4" y="92" width="5.0" height="260" rx="3" fill="#7cb8ff" fill-opacity=".16"/>
+<rect class="a54" opacity="0" x="275.6" y="92" width="5.0" height="260" rx="3" fill="#7cb8ff" fill-opacity=".16"/>
+<rect class="a56" opacity="0" x="281.8" y="92" width="5.0" height="260" rx="3" fill="#7cb8ff" fill-opacity=".16"/>
+<rect class="a58" opacity="0" x="288.0" y="92" width="5.0" height="260" rx="3" fill="#7cb8ff" fill-opacity=".16"/>
+<rect class="a60" opacity="0" x="294.2" y="92" width="5.0" height="260" rx="3" fill="#7cb8ff" fill-opacity=".16"/>
+<rect class="a62" opacity="0" x="300.4" y="92" width="5.0" height="260" rx="3" fill="#7cb8ff" fill-opacity=".16"/>
+<rect class="a64" opacity="0" x="306.5" y="92" width="5.0" height="260" rx="3" fill="#7cb8ff" fill-opacity=".16"/>
+<rect class="a66" opacity="0" x="312.7" y="92" width="5.0" height="260" rx="3" fill="#7cb8ff" fill-opacity=".16"/>
+<rect class="a68" opacity="0" x="318.9" y="92" width="5.0" height="260" rx="3" fill="#7cb8ff" fill-opacity=".16"/>
+<rect class="a70" opacity="0" x="325.1" y="92" width="5.0" height="260" rx="3" fill="#7cb8ff" fill-opacity=".16"/>
+<rect class="a72" opacity="0" x="331.3" y="92" width="5.0" height="260" rx="3" fill="#7cb8ff" fill-opacity=".16"/>
+<rect class="a74" opacity="0" x="337.5" y="92" width="5.0" height="260" rx="3" fill="#7cb8ff" fill-opacity=".16"/>
+<rect class="a76" opacity="0" x="343.7" y="92" width="5.0" height="260" rx="3" fill="#7cb8ff" fill-opacity=".16"/>
+<rect class="a78" opacity="0" x="349.9" y="92" width="5.0" height="260" rx="3" fill="#7cb8ff" fill-opacity=".16"/>
+<rect class="a80" opacity="0" x="356.0" y="92" width="5.0" height="260" rx="3" fill="#7cb8ff" fill-opacity=".16"/>
+<rect class="a82" opacity="0" x="362.2" y="92" width="5.0" height="260" rx="3" fill="#7cb8ff" fill-opacity=".16"/>
+<rect class="a84" opacity="0" x="368.4" y="92" width="5.0" height="260" rx="3" fill="#7cb8ff" fill-opacity=".16"/>
+<rect class="a86" opacity="0" x="374.6" y="92" width="5.0" height="260" rx="3" fill="#7cb8ff" fill-opacity=".16"/>
+<rect class="a88" opacity="0" x="380.8" y="92" width="5.0" height="260" rx="3" fill="#7cb8ff" fill-opacity=".16"/>
+<rect class="a90" opacity="0" x="387.0" y="92" width="5.0" height="260" rx="3" fill="#7cb8ff" fill-opacity=".16"/>
+<rect class="a92" opacity="0" x="393.2" y="92" width="5.0" height="260" rx="3" fill="#7cb8ff" fill-opacity=".16"/>
+<rect class="a94" opacity="0" x="399.4" y="92" width="5.0" height="260" rx="3" fill="#7cb8ff" fill-opacity=".16"/>
+<rect class="a96" opacity="0" x="405.6" y="92" width="5.0" height="260" rx="3" fill="#7cb8ff" fill-opacity=".16"/>
+<rect class="a98" opacity="0" x="411.7" y="92" width="5.0" height="260" rx="3" fill="#7cb8ff" fill-opacity=".16"/>
+<rect class="a100" opacity="0" x="417.9" y="92" width="5.0" height="260" rx="3" fill="#7cb8ff" fill-opacity=".16"/>
+<rect class="a102" opacity="0" x="424.1" y="92" width="5.0" height="260" rx="3" fill="#7cb8ff" fill-opacity=".16"/>
+<rect class="a104" opacity="0" x="430.3" y="92" width="5.0" height="260" rx="3" fill="#7cb8ff" fill-opacity=".16"/>
+<rect class="a106" opacity="0" x="436.5" y="92" width="5.0" height="260" rx="3" fill="#7cb8ff" fill-opacity=".16"/>
+<rect class="a108" opacity="0" x="442.7" y="92" width="5.0" height="260" rx="3" fill="#7cb8ff" fill-opacity=".16"/>
+<rect class="a110" opacity="0" x="448.9" y="92" width="5.0" height="260" rx="3" fill="#7cb8ff" fill-opacity=".16"/>
+<rect class="a112" opacity="0" x="455.1" y="92" width="5.0" height="260" rx="3" fill="#7cb8ff" fill-opacity=".16"/>
+<rect class="a114" opacity="0" x="461.2" y="92" width="5.0" height="260" rx="3" fill="#7cb8ff" fill-opacity=".16"/>
+<rect class="a116" opacity="0" x="467.4" y="92" width="5.0" height="260" rx="3" fill="#7cb8ff" fill-opacity=".16"/>
+<rect class="a118" opacity="0" x="473.6" y="92" width="5.0" height="260" rx="3" fill="#7cb8ff" fill-opacity=".16"/>
+<rect class="a120" opacity="0" x="479.8" y="92" width="5.0" height="260" rx="3" fill="#7cb8ff" fill-opacity=".16"/>
+<rect class="a122" opacity="0" x="486.0" y="92" width="5.0" height="260" rx="3" fill="#7cb8ff" fill-opacity=".16"/>
+<rect class="a124" opacity="0" x="492.2" y="92" width="5.0" height="260" rx="3" fill="#7cb8ff" fill-opacity=".16"/>
+<rect class="a126" opacity="0" x="498.4" y="92" width="5.0" height="260" rx="3" fill="#7cb8ff" fill-opacity=".16"/>
+<rect class="a128" opacity="0" x="504.6" y="92" width="5.0" height="260" rx="3" fill="#7cb8ff" fill-opacity=".16"/>
+<rect class="a130" opacity="0" x="510.7" y="92" width="5.0" height="260" rx="3" fill="#7cb8ff" fill-opacity=".16"/>
+<rect class="a132" opacity="0" x="516.9" y="92" width="5.0" height="260" rx="3" fill="#7cb8ff" fill-opacity=".16"/>
+<rect class="a134" opacity="0" x="523.1" y="92" width="5.0" height="260" rx="3" fill="#7cb8ff" fill-opacity=".16"/>
+<rect class="a136" opacity="0" x="529.3" y="92" width="5.0" height="260" rx="3" fill="#7cb8ff" fill-opacity=".16"/>
+<rect class="a138" opacity="0" x="535.5" y="92" width="5.0" height="260" rx="3" fill="#7cb8ff" fill-opacity=".16"/>
+<rect class="a140" opacity="0" x="541.7" y="92" width="5.0" height="260" rx="3" fill="#7cb8ff" fill-opacity=".16"/>
+<rect class="a142" opacity="0" x="547.9" y="92" width="5.0" height="260" rx="3" fill="#7cb8ff" fill-opacity=".16"/>
+<rect class="a144" opacity="0" x="554.1" y="92" width="5.0" height="260" rx="3" fill="#7cb8ff" fill-opacity=".16"/>
+<rect class="a146" opacity="0" x="560.3" y="92" width="5.0" height="260" rx="3" fill="#7cb8ff" fill-opacity=".16"/>
+<rect class="a148" opacity="0" x="566.4" y="92" width="5.0" height="260" rx="3" fill="#7cb8ff" fill-opacity=".16"/>
+<rect class="a150" opacity="0" x="572.6" y="92" width="5.0" height="260" rx="3" fill="#7cb8ff" fill-opacity=".16"/>
+<rect class="a152" opacity="0" x="578.8" y="92" width="5.0" height="260" rx="3" fill="#7cb8ff" fill-opacity=".16"/>
+<rect class="a154" opacity="0" x="585.0" y="92" width="5.0" height="260" rx="3" fill="#7cb8ff" fill-opacity=".16"/>
+<rect class="a156" opacity="0" x="591.2" y="92" width="5.0" height="260" rx="3" fill="#7cb8ff" fill-opacity=".16"/>
+<rect class="a158" opacity="0" x="597.4" y="92" width="5.0" height="260" rx="3" fill="#7cb8ff" fill-opacity=".16"/>
+<rect class="a160" opacity="0" x="603.6" y="92" width="5.0" height="260" rx="3" fill="#7cb8ff" fill-opacity=".16"/>
+<rect class="a162" opacity="0" x="609.8" y="92" width="5.0" height="260" rx="3" fill="#7cb8ff" fill-opacity=".16"/>
+<rect class="a164" opacity="0" x="615.9" y="92" width="5.0" height="260" rx="3" fill="#7cb8ff" fill-opacity=".16"/>
+<rect class="a166" opacity="0" x="622.1" y="92" width="5.0" height="260" rx="3" fill="#7cb8ff" fill-opacity=".16"/>
+<rect class="a168" opacity="0" x="628.3" y="92" width="5.0" height="260" rx="3" fill="#7cb8ff" fill-opacity=".16"/>
+<rect class="a170" opacity="0" x="634.5" y="92" width="5.0" height="260" rx="3" fill="#7cb8ff" fill-opacity=".16"/>
+<rect class="a172" opacity="0" x="640.7" y="92" width="5.0" height="260" rx="3" fill="#7cb8ff" fill-opacity=".16"/>
+<rect class="a174" opacity="0" x="646.9" y="92" width="5.0" height="260" rx="3" fill="#7cb8ff" fill-opacity=".16"/>
+<rect class="a176" opacity="0" x="653.1" y="92" width="5.0" height="260" rx="3" fill="#7cb8ff" fill-opacity=".16"/>
+<rect class="a178" opacity="0" x="659.3" y="92" width="5.0" height="260" rx="3" fill="#7cb8ff" fill-opacity=".16"/>
+<rect class="a180" opacity="0" x="665.4" y="92" width="5.0" height="260" rx="3" fill="#7cb8ff" fill-opacity=".16"/>
+<rect class="a182" opacity="0" x="671.6" y="92" width="5.0" height="260" rx="3" fill="#7cb8ff" fill-opacity=".16"/>
+<rect class="a184" opacity="0" x="677.8" y="92" width="5.0" height="260" rx="3" fill="#7cb8ff" fill-opacity=".16"/>
+<rect class="a186" opacity="0" x="684.0" y="92" width="5.0" height="260" rx="3" fill="#7cb8ff" fill-opacity=".16"/>
+<rect class="a188" opacity="0" x="690.2" y="92" width="5.0" height="260" rx="3" fill="#7cb8ff" fill-opacity=".16"/>
+<rect class="a190" opacity="0" x="696.4" y="92" width="5.0" height="260" rx="3" fill="#7cb8ff" fill-opacity=".16"/>
+<rect class="a192" opacity="0" x="702.6" y="92" width="5.0" height="260" rx="3" fill="#7cb8ff" fill-opacity=".16"/>
+<rect class="a194" opacity="0" x="708.8" y="92" width="5.0" height="260" rx="3" fill="#7cb8ff" fill-opacity=".16"/>
+<rect class="a196" opacity="0" x="715.0" y="92" width="5.0" height="260" rx="3" fill="#7cb8ff" fill-opacity=".16"/>
+<rect class="a198" opacity="0" x="721.1" y="92" width="5.0" height="260" rx="3" fill="#7cb8ff" fill-opacity=".16"/>
+<rect class="a200" opacity="0" x="727.3" y="92" width="5.0" height="260" rx="3" fill="#7cb8ff" fill-opacity=".16"/>
+<rect class="a202" opacity="0" x="733.5" y="92" width="5.0" height="260" rx="3" fill="#7cb8ff" fill-opacity=".16"/>
+<rect class="a204" opacity="0" x="739.7" y="92" width="5.0" height="260" rx="3" fill="#7cb8ff" fill-opacity=".16"/>
+<rect class="a206" opacity="0" x="745.9" y="92" width="5.0" height="260" rx="3" fill="#7cb8ff" fill-opacity=".16"/>
+<rect class="a208" opacity="0" x="752.1" y="92" width="5.0" height="260" rx="3" fill="#7cb8ff" fill-opacity=".16"/>
+<rect class="a210" opacity="0" x="758.3" y="92" width="5.0" height="260" rx="3" fill="#7cb8ff" fill-opacity=".16"/>
+<rect class="a212" opacity="0" x="764.5" y="92" width="5.0" height="260" rx="3" fill="#7cb8ff" fill-opacity=".16"/>
+<rect class="a214" opacity="0" x="770.6" y="92" width="5.0" height="260" rx="3" fill="#7cb8ff" fill-opacity=".16"/>
+<rect class="a216" opacity="0" x="776.8" y="92" width="5.0" height="260" rx="3" fill="#7cb8ff" fill-opacity=".16"/>
+<rect class="a218" opacity="0" x="783.0" y="92" width="5.0" height="260" rx="3" fill="#7cb8ff" fill-opacity=".16"/>
+<rect class="a220" opacity="0" x="789.2" y="92" width="5.0" height="260" rx="3" fill="#7cb8ff" fill-opacity=".16"/>
+<rect class="a222" opacity="0" x="795.4" y="92" width="5.0" height="260" rx="3" fill="#7cb8ff" fill-opacity=".16"/>
+<rect class="a224" opacity="0" x="801.6" y="92" width="5.0" height="260" rx="3" fill="#7cb8ff" fill-opacity=".16"/>
+<rect class="a226" opacity="0" x="807.8" y="92" width="5.0" height="260" rx="3" fill="#7cb8ff" fill-opacity=".16"/>
+<rect class="a228" opacity="0" x="814.0" y="92" width="5.0" height="260" rx="3" fill="#7cb8ff" fill-opacity=".16"/>
+<rect class="a230" opacity="0" x="820.1" y="92" width="5.0" height="260" rx="3" fill="#7cb8ff" fill-opacity=".16"/>
+<rect class="a232" opacity="0" x="826.3" y="92" width="5.0" height="260" rx="3" fill="#7cb8ff" fill-opacity=".16"/>
+<rect class="a234" opacity="0" x="832.5" y="92" width="5.0" height="260" rx="3" fill="#7cb8ff" fill-opacity=".16"/>
+<text x="440" y="38" font-size="18" fill="#eef1f8" font-weight="600" text-anchor="middle">A real search, turn by turn</text>
+<text x="440" y="60" font-size="13" fill="#a2a9ba" font-weight="400" text-anchor="middle">Each column is the 4,096 best positions at that turn, the network&#x27;s favourite at the top</text>
+<text x="84" y="106" font-size="12" fill="#a2a9ba" font-weight="400" text-anchor="end">1</text>
+<text x="84" y="172.439" font-size="12" fill="#a2a9ba" font-weight="400" text-anchor="end">10</text>
+<text x="84" y="238.877" font-size="12" fill="#a2a9ba" font-weight="400" text-anchor="end">100</text>
+<text x="84" y="305.316" font-size="12" fill="#a2a9ba" font-weight="400" text-anchor="end">1,000</text>
+<text x="84" y="346" font-size="12" fill="#a2a9ba" font-weight="400" text-anchor="end">4,096</text>
+<text x="0" y="0" font-size="12" fill="#a2a9ba" font-weight="400" text-anchor="middle" transform="translate(34 222.0) rotate(-90)">place in the beam</text>
+<circle class="a0" opacity="0" cx="111.0" cy="133.7" r="4" fill="#ffcd60"/>
+<g class="a1" opacity="0"><text x="440" y="424" font-size="15" fill="#eef1f8" font-weight="600" text-anchor="middle">turn 1: the winning path is number 3</text></g>
+<path class="a2" opacity="0" d="M111.0 133.7L117.2 222.0" stroke="#ffcd60" stroke-width="2.5"/>
+<circle class="a2" opacity="0" cx="117.2" cy="222.0" r="4" fill="#ffcd60"/>
+<g class="a3" opacity="0"><text x="440" y="424" font-size="15" fill="#eef1f8" font-weight="600" text-anchor="middle">turn 2: the winning path is number 64</text></g>
+<path class="a4" opacity="0" d="M117.2 222.0L123.4 219.7" stroke="#ffcd60" stroke-width="2.5"/>
+<circle class="a4" opacity="0" cx="123.4" cy="219.7" r="4" fill="#ffcd60"/>
+<g class="a5" opacity="0"><text x="440" y="424" font-size="15" fill="#eef1f8" font-weight="600" text-anchor="middle">turn 3: the winning path is number 59</text></g>
+<path class="a6" opacity="0" d="M123.4 219.7L129.6 214.3" stroke="#ffcd60" stroke-width="2.5"/>
+<circle class="a6" opacity="0" cx="129.6" cy="214.3" r="4" fill="#ffcd60"/>
+<g class="a7" opacity="0"><text x="440" y="424" font-size="15" fill="#eef1f8" font-weight="600" text-anchor="middle">turn 4: the winning path is number 49</text></g>
+<path class="a8" opacity="0" d="M129.6 214.3L135.8 209.2" stroke="#ffcd60" stroke-width="2.5"/>
+<circle class="a8" opacity="0" cx="135.8" cy="209.2" r="4" fill="#ffcd60"/>
+<g class="a9" opacity="0"><text x="440" y="424" font-size="15" fill="#eef1f8" font-weight="600" text-anchor="middle">turn 5: the winning path is number 41</text></g>
+<path class="a10" opacity="0" d="M135.8 209.2L141.9 299.5" stroke="#ffcd60" stroke-width="2.5"/>
+<circle class="a10" opacity="0" cx="141.9" cy="299.5" r="4" fill="#ffcd60"/>
+<g class="a11" opacity="0"><text x="440" y="424" font-size="15" fill="#eef1f8" font-weight="600" text-anchor="middle">turn 6: the winning path is number 940</text></g>
+<path class="a12" opacity="0" d="M141.9 299.5L148.1 296.9" stroke="#ffcd60" stroke-width="2.5"/>
+<circle class="a12" opacity="0" cx="148.1" cy="296.9" r="4" fill="#ffcd60"/>
+<g class="a13" opacity="0"><text x="440" y="424" font-size="15" fill="#eef1f8" font-weight="600" text-anchor="middle">turn 7: the winning path is number 858</text></g>
+<path class="a14" opacity="0" d="M148.1 296.9L154.3 332.7" stroke="#ffcd60" stroke-width="2.5"/>
+<circle class="a14" opacity="0" cx="154.3" cy="332.7" r="4" fill="#ffcd60"/>
+<g class="a15" opacity="0"><text x="440" y="424" font-size="15" fill="#eef1f8" font-weight="600" text-anchor="middle">turn 8: the winning path is number 2,965</text></g>
+<path class="a16" opacity="0" d="M154.3 332.7L160.5 330.5" stroke="#ffcd60" stroke-width="2.5"/>
+<circle class="a16" opacity="0" cx="160.5" cy="330.5" r="4" fill="#ffcd60"/>
+<g class="a17" opacity="0"><text x="440" y="424" font-size="15" fill="#eef1f8" font-weight="600" text-anchor="middle">turn 9: the winning path is number 2,751</text></g>
+<text x="166.692" y="372" font-size="12" fill="#a2a9ba" font-weight="400" text-anchor="middle">10</text>
+<path class="a18" opacity="0" d="M160.5 330.5L166.7 273.1" stroke="#ffcd60" stroke-width="2.5"/>
+<circle class="a18" opacity="0" cx="166.7" cy="273.1" r="4" fill="#ffcd60"/>
+<g class="a19" opacity="0"><text x="440" y="424" font-size="15" fill="#eef1f8" font-weight="600" text-anchor="middle">turn 10: the winning path is number 376</text></g>
+<path class="a20" opacity="0" d="M166.7 273.1L172.9 178.1" stroke="#ffcd60" stroke-width="2.5"/>
+<circle class="a20" opacity="0" cx="172.9" cy="178.1" r="4" fill="#ffcd60"/>
+<g class="a21" opacity="0"><text x="440" y="424" font-size="15" fill="#eef1f8" font-weight="600" text-anchor="middle">turn 11: the winning path is number 14</text></g>
+<path class="a22" opacity="0" d="M172.9 178.1L179.1 322.9" stroke="#ffcd60" stroke-width="2.5"/>
+<circle class="a22" opacity="0" cx="179.1" cy="322.9" r="4" fill="#ffcd60"/>
+<g class="a23" opacity="0"><text x="440" y="424" font-size="15" fill="#eef1f8" font-weight="600" text-anchor="middle">turn 12: the winning path is number 2,113</text></g>
+<path class="a24" opacity="0" d="M179.1 322.9L185.3 263.5" stroke="#ffcd60" stroke-width="2.5"/>
+<circle class="a24" opacity="0" cx="185.3" cy="263.5" r="4" fill="#ffcd60"/>
+<g class="a25" opacity="0"><text x="440" y="424" font-size="15" fill="#eef1f8" font-weight="600" text-anchor="middle">turn 13: the winning path is number 270</text></g>
+<path class="a26" opacity="0" d="M185.3 263.5L191.4 334.7" stroke="#ffcd60" stroke-width="2.5"/>
+<circle class="a26" opacity="0" cx="191.4" cy="334.7" r="4" fill="#ffcd60"/>
+<g class="a27" opacity="0"><text x="440" y="424" font-size="15" fill="#eef1f8" font-weight="600" text-anchor="middle">turn 14: the winning path is number 3,182</text></g>
+<path class="a28" opacity="0" d="M191.4 334.7L197.6 319.1" stroke="#ffcd60" stroke-width="2.5"/>
+<circle class="a28" opacity="0" cx="197.6" cy="319.1" r="4" fill="#ffcd60"/>
+<g class="a29" opacity="0"><text x="440" y="424" font-size="15" fill="#eef1f8" font-weight="600" text-anchor="middle">turn 15: the winning path is number 1,851</text></g>
+<path class="a30" opacity="0" d="M197.6 319.1L203.8 248.1" stroke="#ffcd60" stroke-width="2.5"/>
+<circle class="a30" opacity="0" cx="203.8" cy="248.1" r="4" fill="#ffcd60"/>
+<g class="a31" opacity="0"><text x="440" y="424" font-size="15" fill="#eef1f8" font-weight="600" text-anchor="middle">turn 16: the winning path is number 158</text></g>
+<path class="a32" opacity="0" d="M203.8 248.1L210.0 153.7" stroke="#ffcd60" stroke-width="2.5"/>
+<circle class="a32" opacity="0" cx="210.0" cy="153.7" r="4" fill="#ffcd60"/>
+<g class="a33" opacity="0"><text x="440" y="424" font-size="15" fill="#eef1f8" font-weight="600" text-anchor="middle">turn 17: the winning path is number 6</text></g>
+<path class="a34" opacity="0" d="M210.0 153.7L216.2 202.9" stroke="#ffcd60" stroke-width="2.5"/>
+<circle class="a34" opacity="0" cx="216.2" cy="202.9" r="4" fill="#ffcd60"/>
+<g class="a35" opacity="0"><text x="440" y="424" font-size="15" fill="#eef1f8" font-weight="600" text-anchor="middle">turn 18: the winning path is number 33</text></g>
+<path class="a36" opacity="0" d="M216.2 202.9L222.4 251.0" stroke="#ffcd60" stroke-width="2.5"/>
+<circle class="a36" opacity="0" cx="222.4" cy="251.0" r="4" fill="#ffcd60"/>
+<g class="a37" opacity="0"><text x="440" y="424" font-size="15" fill="#eef1f8" font-weight="600" text-anchor="middle">turn 19: the winning path is number 175</text></g>
+<text x="228.573" y="372" font-size="12" fill="#a2a9ba" font-weight="400" text-anchor="middle">20</text>
+<path class="a38" opacity="0" d="M222.4 251.0L228.6 148.4" stroke="#ffcd60" stroke-width="2.5"/>
+<circle class="a38" opacity="0" cx="228.6" cy="148.4" r="4" fill="#ffcd60"/>
+<g class="a39" opacity="0"><text x="440" y="424" font-size="15" fill="#eef1f8" font-weight="600" text-anchor="middle">turn 20: the winning path is number 5</text></g>
+<path class="a40" opacity="0" d="M228.6 148.4L234.8 122.0" stroke="#ffcd60" stroke-width="2.5"/>
+<circle class="a40" opacity="0" cx="234.8" cy="122.0" r="4" fill="#ffcd60"/>
+<g class="a41" opacity="0"><text x="440" y="424" font-size="15" fill="#eef1f8" font-weight="600" text-anchor="middle">turn 21: the winning path is number 2</text></g>
+<path class="a42" opacity="0" d="M234.8 122.0L240.9 142.0" stroke="#ffcd60" stroke-width="2.5"/>
+<circle class="a42" opacity="0" cx="240.9" cy="142.0" r="4" fill="#ffcd60"/>
+<g class="a43" opacity="0"><text x="440" y="424" font-size="15" fill="#eef1f8" font-weight="600" text-anchor="middle">turn 22: the winning path is number 4</text></g>
+<path class="a44" opacity="0" d="M240.9 142.0L247.1 283.9" stroke="#ffcd60" stroke-width="2.5"/>
+<circle class="a44" opacity="0" cx="247.1" cy="283.9" r="4" fill="#ffcd60"/>
+<g class="a45" opacity="0"><text x="440" y="424" font-size="15" fill="#eef1f8" font-weight="600" text-anchor="middle">turn 23: the winning path is number 546</text></g>
+<path class="a46" opacity="0" d="M247.1 283.9L253.3 329.2" stroke="#ffcd60" stroke-width="2.5"/>
+<circle class="a46" opacity="0" cx="253.3" cy="329.2" r="4" fill="#ffcd60"/>
+<g class="a47" opacity="0"><text x="440" y="424" font-size="15" fill="#eef1f8" font-weight="600" text-anchor="middle">turn 24: the winning path is number 2,626</text></g>
+<path class="a48" opacity="0" d="M253.3 329.2L259.5 297.1" stroke="#ffcd60" stroke-width="2.5"/>
+<circle class="a48" opacity="0" cx="259.5" cy="297.1" r="4" fill="#ffcd60"/>
+<g class="a49" opacity="0"><text x="440" y="424" font-size="15" fill="#eef1f8" font-weight="600" text-anchor="middle">turn 25: the winning path is number 865</text></g>
+<path class="a50" opacity="0" d="M259.5 297.1L265.7 268.5" stroke="#ffcd60" stroke-width="2.5"/>
+<circle class="a50" opacity="0" cx="265.7" cy="268.5" r="4" fill="#ffcd60"/>
+<g class="a51" opacity="0"><text x="440" y="424" font-size="15" fill="#eef1f8" font-weight="600" text-anchor="middle">turn 26: the winning path is number 321</text></g>
+<path class="a52" opacity="0" d="M265.7 268.5L271.9 251.4" stroke="#ffcd60" stroke-width="2.5"/>
+<circle class="a52" opacity="0" cx="271.9" cy="251.4" r="4" fill="#ffcd60"/>
+<g class="a53" opacity="0"><text x="440" y="424" font-size="15" fill="#eef1f8" font-weight="600" text-anchor="middle">turn 27: the winning path is number 177</text></g>
+<path class="a54" opacity="0" d="M271.9 251.4L278.1 316.8" stroke="#ffcd60" stroke-width="2.5"/>
+<circle class="a54" opacity="0" cx="278.1" cy="316.8" r="4" fill="#ffcd60"/>
+<g class="a55" opacity="0"><text x="440" y="424" font-size="15" fill="#eef1f8" font-weight="600" text-anchor="middle">turn 28: the winning path is number 1,708</text></g>
+<path class="a56" opacity="0" d="M278.1 316.8L284.3 316.9" stroke="#ffcd60" stroke-width="2.5"/>
+<circle class="a56" opacity="0" cx="284.3" cy="316.9" r="4" fill="#ffcd60"/>
+<g class="a57" opacity="0"><text x="440" y="424" font-size="15" fill="#eef1f8" font-weight="600" text-anchor="middle">turn 29: the winning path is number 1,716</text></g>
+<text x="290.453" y="372" font-size="12" fill="#a2a9ba" font-weight="400" text-anchor="middle">30</text>
+<path class="a58" opacity="0" d="M284.3 316.9L290.5 326.4" stroke="#ffcd60" stroke-width="2.5"/>
+<circle class="a58" opacity="0" cx="290.5" cy="326.4" r="4" fill="#ffcd60"/>
+<g class="a59" opacity="0"><text x="440" y="424" font-size="15" fill="#eef1f8" font-weight="600" text-anchor="middle">turn 30: the winning path is number 2,389</text></g>
+<path class="a60" opacity="0" d="M290.5 326.4L296.6 305.8" stroke="#ffcd60" stroke-width="2.5"/>
+<circle class="a60" opacity="0" cx="296.6" cy="305.8" r="4" fill="#ffcd60"/>
+<g class="a61" opacity="0"><text x="440" y="424" font-size="15" fill="#eef1f8" font-weight="600" text-anchor="middle">turn 31: the winning path is number 1,169</text></g>
+<path class="a62" opacity="0" d="M296.6 305.8L302.8 338.0" stroke="#ffcd60" stroke-width="2.5"/>
+<circle class="a62" opacity="0" cx="302.8" cy="338.0" r="4" fill="#ffcd60"/>
+<g class="a63" opacity="0"><text x="440" y="424" font-size="15" fill="#eef1f8" font-weight="600" text-anchor="middle">turn 32: the winning path is number 3,571</text></g>
+<path class="a64" opacity="0" d="M302.8 338.0L309.0 287.4" stroke="#ffcd60" stroke-width="2.5"/>
+<circle class="a64" opacity="0" cx="309.0" cy="287.4" r="4" fill="#ffcd60"/>
+<g class="a65" opacity="0"><text x="440" y="424" font-size="15" fill="#eef1f8" font-weight="600" text-anchor="middle">turn 33: the winning path is number 617</text></g>
+<path class="a66" opacity="0" d="M309.0 287.4L315.2 339.9" stroke="#ffcd60" stroke-width="2.5"/>
+<circle class="a66" opacity="0" cx="315.2" cy="339.9" r="4" fill="#ffcd60"/>
+<g class="a67" opacity="0"><text x="440" y="424" font-size="15" fill="#eef1f8" font-weight="600" text-anchor="middle">turn 34: the winning path is number 3,812</text></g>
+<path class="a68" opacity="0" d="M315.2 339.9L321.4 336.1" stroke="#ffcd60" stroke-width="2.5"/>
+<circle class="a68" opacity="0" cx="321.4" cy="336.1" r="4" fill="#ffcd60"/>
+<g class="a69" opacity="0"><text x="440" y="424" font-size="15" fill="#eef1f8" font-weight="600" text-anchor="middle">turn 35: the winning path is number 3,338</text></g>
+<path class="a70" opacity="0" d="M321.4 336.1L327.6 338.0" stroke="#ffcd60" stroke-width="2.5"/>
+<circle class="a70" opacity="0" cx="327.6" cy="338.0" r="4" fill="#ffcd60"/>
+<g class="a71" opacity="0"><text x="440" y="424" font-size="15" fill="#eef1f8" font-weight="600" text-anchor="middle">turn 36: the winning path is number 3,571</text></g>
+<path class="a72" opacity="0" d="M327.6 338.0L333.8 305.1" stroke="#ffcd60" stroke-width="2.5"/>
+<circle class="a72" opacity="0" cx="333.8" cy="305.1" r="4" fill="#ffcd60"/>
+<g class="a73" opacity="0"><text x="440" y="424" font-size="15" fill="#eef1f8" font-weight="600" text-anchor="middle">turn 37: the winning path is number 1,140</text></g>
+<path class="a74" opacity="0" d="M333.8 305.1L340.0 338.7" stroke="#ffcd60" stroke-width="2.5"/>
+<circle class="a74" opacity="0" cx="340.0" cy="338.7" r="4" fill="#ffcd60"/>
+<g class="a75" opacity="0"><text x="440" y="424" font-size="15" fill="#eef1f8" font-weight="600" text-anchor="middle">turn 38: the winning path is number 3,659</text></g>
+<path class="a76" opacity="0" d="M340.0 338.7L346.1 325.8" stroke="#ffcd60" stroke-width="2.5"/>
+<circle class="a76" opacity="0" cx="346.1" cy="325.8" r="4" fill="#ffcd60"/>
+<g class="a77" opacity="0"><text x="440" y="424" font-size="15" fill="#eef1f8" font-weight="600" text-anchor="middle">turn 39: the winning path is number 2,338</text></g>
+<text x="352.333" y="372" font-size="12" fill="#a2a9ba" font-weight="400" text-anchor="middle">40</text>
+<path class="a78" opacity="0" d="M346.1 325.8L352.3 310.9" stroke="#ffcd60" stroke-width="2.5"/>
+<circle class="a78" opacity="0" cx="352.3" cy="310.9" r="4" fill="#ffcd60"/>
+<g class="a79" opacity="0"><text x="440" y="424" font-size="15" fill="#eef1f8" font-weight="600" text-anchor="middle">turn 40: the winning path is number 1,392</text></g>
+<path class="a80" opacity="0" d="M352.3 310.9L358.5 325.8" stroke="#ffcd60" stroke-width="2.5"/>
+<circle class="a80" opacity="0" cx="358.5" cy="325.8" r="4" fill="#ffcd60"/>
+<g class="a81" opacity="0"><text x="440" y="424" font-size="15" fill="#eef1f8" font-weight="600" text-anchor="middle">turn 41: the winning path is number 2,339</text></g>
+<path class="a82" opacity="0" d="M358.5 325.8L364.7 188.4" stroke="#ffcd60" stroke-width="2.5"/>
+<circle class="a82" opacity="0" cx="364.7" cy="188.4" r="4" fill="#ffcd60"/>
+<g class="a83" opacity="0"><text x="440" y="424" font-size="15" fill="#eef1f8" font-weight="600" text-anchor="middle">turn 42: the winning path is number 20</text></g>
+<path class="a84" opacity="0" d="M364.7 188.4L370.9 327.8" stroke="#ffcd60" stroke-width="2.5"/>
+<circle class="a84" opacity="0" cx="370.9" cy="327.8" r="4" fill="#ffcd60"/>
+<g class="a85" opacity="0"><text x="440" y="424" font-size="15" fill="#eef1f8" font-weight="600" text-anchor="middle">turn 43: the winning path is number 2,500</text></g>
+<path class="a86" opacity="0" d="M370.9 327.8L377.1 302.6" stroke="#ffcd60" stroke-width="2.5"/>
+<circle class="a86" opacity="0" cx="377.1" cy="302.6" r="4" fill="#ffcd60"/>
+<g class="a87" opacity="0"><text x="440" y="424" font-size="15" fill="#eef1f8" font-weight="600" text-anchor="middle">turn 44: the winning path is number 1,044</text></g>
+<path class="a88" opacity="0" d="M377.1 302.6L383.3 316.6" stroke="#ffcd60" stroke-width="2.5"/>
+<circle class="a88" opacity="0" cx="383.3" cy="316.6" r="4" fill="#ffcd60"/>
+<g class="a89" opacity="0"><text x="440" y="424" font-size="15" fill="#eef1f8" font-weight="600" text-anchor="middle">turn 45: the winning path is number 1,700</text></g>
+<path class="a90" opacity="0" d="M383.3 316.6L389.5 337.5" stroke="#ffcd60" stroke-width="2.5"/>
+<circle class="a90" opacity="0" cx="389.5" cy="337.5" r="4" fill="#ffcd60"/>
+<g class="a91" opacity="0"><text x="440" y="424" font-size="15" fill="#eef1f8" font-weight="600" text-anchor="middle">turn 46: the winning path is number 3,504</text></g>
+<path class="a92" opacity="0" d="M389.5 337.5L395.6 320.2" stroke="#ffcd60" stroke-width="2.5"/>
+<circle class="a92" opacity="0" cx="395.6" cy="320.2" r="4" fill="#ffcd60"/>
+<g class="a93" opacity="0"><text x="440" y="424" font-size="15" fill="#eef1f8" font-weight="600" text-anchor="middle">turn 47: the winning path is number 1,921</text></g>
+<path class="a94" opacity="0" d="M395.6 320.2L401.8 338.3" stroke="#ffcd60" stroke-width="2.5"/>
+<circle class="a94" opacity="0" cx="401.8" cy="338.3" r="4" fill="#ffcd60"/>
+<g class="a95" opacity="0"><text x="440" y="424" font-size="15" fill="#eef1f8" font-weight="600" text-anchor="middle">turn 48: the winning path is number 3,609</text></g>
+<path class="a96" opacity="0" d="M401.8 338.3L408.0 293.1" stroke="#ffcd60" stroke-width="2.5"/>
+<circle class="a96" opacity="0" cx="408.0" cy="293.1" r="4" fill="#ffcd60"/>
+<g class="a97" opacity="0"><text x="440" y="424" font-size="15" fill="#eef1f8" font-weight="600" text-anchor="middle">turn 49: the winning path is number 752</text></g>
+<text x="414.214" y="372" font-size="12" fill="#a2a9ba" font-weight="400" text-anchor="middle">50</text>
+<path class="a98" opacity="0" d="M408.0 293.1L414.2 292.5" stroke="#ffcd60" stroke-width="2.5"/>
+<circle class="a98" opacity="0" cx="414.2" cy="292.5" r="4" fill="#ffcd60"/>
+<g class="a99" opacity="0"><text x="440" y="424" font-size="15" fill="#eef1f8" font-weight="600" text-anchor="middle">turn 50: the winning path is number 738</text></g>
+<path class="a100" opacity="0" d="M414.2 292.5L420.4 295.5" stroke="#ffcd60" stroke-width="2.5"/>
+<circle class="a100" opacity="0" cx="420.4" cy="295.5" r="4" fill="#ffcd60"/>
+<g class="a101" opacity="0"><text x="440" y="424" font-size="15" fill="#eef1f8" font-weight="600" text-anchor="middle">turn 51: the winning path is number 817</text></g>
+<path class="a102" opacity="0" d="M420.4 295.5L426.6 313.1" stroke="#ffcd60" stroke-width="2.5"/>
+<circle class="a102" opacity="0" cx="426.6" cy="313.1" r="4" fill="#ffcd60"/>
+<g class="a103" opacity="0"><text x="440" y="424" font-size="15" fill="#eef1f8" font-weight="600" text-anchor="middle">turn 52: the winning path is number 1,507</text></g>
+<path class="a104" opacity="0" d="M426.6 313.1L432.8 316.5" stroke="#ffcd60" stroke-width="2.5"/>
+<circle class="a104" opacity="0" cx="432.8" cy="316.5" r="4" fill="#ffcd60"/>
+<g class="a105" opacity="0"><text x="440" y="424" font-size="15" fill="#eef1f8" font-weight="600" text-anchor="middle">turn 53: the winning path is number 1,691</text></g>
+<path class="a106" opacity="0" d="M432.8 316.5L439.0 244.4" stroke="#ffcd60" stroke-width="2.5"/>
+<circle class="a106" opacity="0" cx="439.0" cy="244.4" r="4" fill="#ffcd60"/>
+<g class="a107" opacity="0"><text x="440" y="424" font-size="15" fill="#eef1f8" font-weight="600" text-anchor="middle">turn 54: the winning path is number 139</text></g>
+<path class="a108" opacity="0" d="M439.0 244.4L445.2 256.7" stroke="#ffcd60" stroke-width="2.5"/>
+<circle class="a108" opacity="0" cx="445.2" cy="256.7" r="4" fill="#ffcd60"/>
+<g class="a109" opacity="0"><text x="440" y="424" font-size="15" fill="#eef1f8" font-weight="600" text-anchor="middle">turn 55: the winning path is number 213</text></g>
+<path class="a110" opacity="0" d="M445.2 256.7L451.3 244.8" stroke="#ffcd60" stroke-width="2.5"/>
+<circle class="a110" opacity="0" cx="451.3" cy="244.8" r="4" fill="#ffcd60"/>
+<g class="a111" opacity="0"><text x="440" y="424" font-size="15" fill="#eef1f8" font-weight="600" text-anchor="middle">turn 56: the winning path is number 141</text></g>
+<path class="a112" opacity="0" d="M451.3 244.8L457.5 317.8" stroke="#ffcd60" stroke-width="2.5"/>
+<circle class="a112" opacity="0" cx="457.5" cy="317.8" r="4" fill="#ffcd60"/>
+<g class="a113" opacity="0"><text x="440" y="424" font-size="15" fill="#eef1f8" font-weight="600" text-anchor="middle">turn 57: the winning path is number 1,771</text></g>
+<path class="a114" opacity="0" d="M457.5 317.8L463.7 327.1" stroke="#ffcd60" stroke-width="2.5"/>
+<circle class="a114" opacity="0" cx="463.7" cy="327.1" r="4" fill="#ffcd60"/>
+<g class="a115" opacity="0"><text x="440" y="424" font-size="15" fill="#eef1f8" font-weight="600" text-anchor="middle">turn 58: the winning path is number 2,440</text></g>
+<path class="a116" opacity="0" d="M463.7 327.1L469.9 311.5" stroke="#ffcd60" stroke-width="2.5"/>
+<circle class="a116" opacity="0" cx="469.9" cy="311.5" r="4" fill="#ffcd60"/>
+<g class="a117" opacity="0"><text x="440" y="424" font-size="15" fill="#eef1f8" font-weight="600" text-anchor="middle">turn 59: the winning path is number 1,425</text></g>
+<text x="476.094" y="372" font-size="12" fill="#a2a9ba" font-weight="400" text-anchor="middle">60</text>
+<path class="a118" opacity="0" d="M469.9 311.5L476.1 315.3" stroke="#ffcd60" stroke-width="2.5"/>
+<circle class="a118" opacity="0" cx="476.1" cy="315.3" r="4" fill="#ffcd60"/>
+<g class="a119" opacity="0"><text x="440" y="424" font-size="15" fill="#eef1f8" font-weight="600" text-anchor="middle">turn 60: the winning path is number 1,621</text></g>
+<path class="a120" opacity="0" d="M476.1 315.3L482.3 295.3" stroke="#ffcd60" stroke-width="2.5"/>
+<circle class="a120" opacity="0" cx="482.3" cy="295.3" r="4" fill="#ffcd60"/>
+<g class="a121" opacity="0"><text x="440" y="424" font-size="15" fill="#eef1f8" font-weight="600" text-anchor="middle">turn 61: the winning path is number 812</text></g>
+<path class="a122" opacity="0" d="M482.3 295.3L488.5 301.5" stroke="#ffcd60" stroke-width="2.5"/>
+<circle class="a122" opacity="0" cx="488.5" cy="301.5" r="4" fill="#ffcd60"/>
+<g class="a123" opacity="0"><text x="440" y="424" font-size="15" fill="#eef1f8" font-weight="600" text-anchor="middle">turn 62: the winning path is number 1,008</text></g>
+<path class="a124" opacity="0" d="M488.5 301.5L494.7 168.4" stroke="#ffcd60" stroke-width="2.5"/>
+<circle class="a124" opacity="0" cx="494.7" cy="168.4" r="4" fill="#ffcd60"/>
+<g class="a125" opacity="0"><text x="440" y="424" font-size="15" fill="#eef1f8" font-weight="600" text-anchor="middle">turn 63: the winning path is number 10</text></g>
+<path class="a126" opacity="0" d="M494.7 168.4L500.8 271.6" stroke="#ffcd60" stroke-width="2.5"/>
+<circle class="a126" opacity="0" cx="500.8" cy="271.6" r="4" fill="#ffcd60"/>
+<g class="a127" opacity="0"><text x="440" y="424" font-size="15" fill="#eef1f8" font-weight="600" text-anchor="middle">turn 64: the winning path is number 357</text></g>
+<path class="a128" opacity="0" d="M500.8 271.6L507.0 211.8" stroke="#ffcd60" stroke-width="2.5"/>
+<circle class="a128" opacity="0" cx="507.0" cy="211.8" r="4" fill="#ffcd60"/>
+<g class="a129" opacity="0"><text x="440" y="424" font-size="15" fill="#eef1f8" font-weight="600" text-anchor="middle">turn 65: the winning path is number 45</text></g>
+<path class="a130" opacity="0" d="M507.0 211.8L513.2 133.7" stroke="#ffcd60" stroke-width="2.5"/>
+<circle class="a130" opacity="0" cx="513.2" cy="133.7" r="4" fill="#ffcd60"/>
+<g class="a131" opacity="0"><text x="440" y="424" font-size="15" fill="#eef1f8" font-weight="600" text-anchor="middle">turn 66: the winning path is number 3</text></g>
+<path class="a132" opacity="0" d="M513.2 133.7L519.4 226.6" stroke="#ffcd60" stroke-width="2.5"/>
+<circle class="a132" opacity="0" cx="519.4" cy="226.6" r="4" fill="#ffcd60"/>
+<g class="a133" opacity="0"><text x="440" y="424" font-size="15" fill="#eef1f8" font-weight="600" text-anchor="middle">turn 67: the winning path is number 75</text></g>
+<path class="a134" opacity="0" d="M519.4 226.6L525.6 319.3" stroke="#ffcd60" stroke-width="2.5"/>
+<circle class="a134" opacity="0" cx="525.6" cy="319.3" r="4" fill="#ffcd60"/>
+<g class="a135" opacity="0"><text x="440" y="424" font-size="15" fill="#eef1f8" font-weight="600" text-anchor="middle">turn 68: the winning path is number 1,865</text></g>
+<path class="a136" opacity="0" d="M525.6 319.3L531.8 298.7" stroke="#ffcd60" stroke-width="2.5"/>
+<circle class="a136" opacity="0" cx="531.8" cy="298.7" r="4" fill="#ffcd60"/>
+<g class="a137" opacity="0"><text x="440" y="424" font-size="15" fill="#eef1f8" font-weight="600" text-anchor="middle">turn 69: the winning path is number 913</text></g>
+<text x="537.974" y="372" font-size="12" fill="#a2a9ba" font-weight="400" text-anchor="middle">70</text>
+<path class="a138" opacity="0" d="M531.8 298.7L538.0 277.7" stroke="#ffcd60" stroke-width="2.5"/>
+<circle class="a138" opacity="0" cx="538.0" cy="277.7" r="4" fill="#ffcd60"/>
+<g class="a139" opacity="0"><text x="440" y="424" font-size="15" fill="#eef1f8" font-weight="600" text-anchor="middle">turn 70: the winning path is number 441</text></g>
+<path class="a140" opacity="0" d="M538.0 277.7L544.2 299.7" stroke="#ffcd60" stroke-width="2.5"/>
+<circle class="a140" opacity="0" cx="544.2" cy="299.7" r="4" fill="#ffcd60"/>
+<g class="a141" opacity="0"><text x="440" y="424" font-size="15" fill="#eef1f8" font-weight="600" text-anchor="middle">turn 71: the winning path is number 946</text></g>
+<path class="a142" opacity="0" d="M544.2 299.7L550.4 188.4" stroke="#ffcd60" stroke-width="2.5"/>
+<circle class="a142" opacity="0" cx="550.4" cy="188.4" r="4" fill="#ffcd60"/>
+<g class="a143" opacity="0"><text x="440" y="424" font-size="15" fill="#eef1f8" font-weight="600" text-anchor="middle">turn 72: the winning path is number 20</text></g>
+<path class="a144" opacity="0" d="M550.4 188.4L556.5 222.9" stroke="#ffcd60" stroke-width="2.5"/>
+<circle class="a144" opacity="0" cx="556.5" cy="222.9" r="4" fill="#ffcd60"/>
+<g class="a145" opacity="0"><text x="440" y="424" font-size="15" fill="#eef1f8" font-weight="600" text-anchor="middle">turn 73: the winning path is number 66</text></g>
+<path class="a146" opacity="0" d="M556.5 222.9L562.7 191.2" stroke="#ffcd60" stroke-width="2.5"/>
+<circle class="a146" opacity="0" cx="562.7" cy="191.2" r="4" fill="#ffcd60"/>
+<g class="a147" opacity="0"><text x="440" y="424" font-size="15" fill="#eef1f8" font-weight="600" text-anchor="middle">turn 74: the winning path is number 22</text></g>
+<path class="a148" opacity="0" d="M562.7 191.2L568.9 272.5" stroke="#ffcd60" stroke-width="2.5"/>
+<circle class="a148" opacity="0" cx="568.9" cy="272.5" r="4" fill="#ffcd60"/>
+<g class="a149" opacity="0"><text x="440" y="424" font-size="15" fill="#eef1f8" font-weight="600" text-anchor="middle">turn 75: the winning path is number 369</text></g>
+<path class="a150" opacity="0" d="M568.9 272.5L575.1 332.9" stroke="#ffcd60" stroke-width="2.5"/>
+<circle class="a150" opacity="0" cx="575.1" cy="332.9" r="4" fill="#ffcd60"/>
+<g class="a151" opacity="0"><text x="440" y="424" font-size="15" fill="#eef1f8" font-weight="600" text-anchor="middle">turn 76: the winning path is number 2,992</text></g>
+<path class="a152" opacity="0" d="M575.1 332.9L581.3 271.8" stroke="#ffcd60" stroke-width="2.5"/>
+<circle class="a152" opacity="0" cx="581.3" cy="271.8" r="4" fill="#ffcd60"/>
+<g class="a153" opacity="0"><text x="440" y="424" font-size="15" fill="#eef1f8" font-weight="600" text-anchor="middle">turn 77: the winning path is number 360</text></g>
+<path class="a154" opacity="0" d="M581.3 271.8L587.5 196.0" stroke="#ffcd60" stroke-width="2.5"/>
+<circle class="a154" opacity="0" cx="587.5" cy="196.0" r="4" fill="#ffcd60"/>
+<g class="a155" opacity="0"><text x="440" y="424" font-size="15" fill="#eef1f8" font-weight="600" text-anchor="middle">turn 78: the winning path is number 26</text></g>
+<path class="a156" opacity="0" d="M587.5 196.0L593.7 253.5" stroke="#ffcd60" stroke-width="2.5"/>
+<circle class="a156" opacity="0" cx="593.7" cy="253.5" r="4" fill="#ffcd60"/>
+<g class="a157" opacity="0"><text x="440" y="424" font-size="15" fill="#eef1f8" font-weight="600" text-anchor="middle">turn 79: the winning path is number 191</text></g>
+<text x="599.855" y="372" font-size="12" fill="#a2a9ba" font-weight="400" text-anchor="middle">80</text>
+<path class="a158" opacity="0" d="M593.7 253.5L599.9 291.2" stroke="#ffcd60" stroke-width="2.5"/>
+<circle class="a158" opacity="0" cx="599.9" cy="291.2" r="4" fill="#ffcd60"/>
+<g class="a159" opacity="0"><text x="440" y="424" font-size="15" fill="#eef1f8" font-weight="600" text-anchor="middle">turn 80: the winning path is number 704</text></g>
+<path class="a160" opacity="0" d="M599.9 291.2L606.0 268.1" stroke="#ffcd60" stroke-width="2.5"/>
+<circle class="a160" opacity="0" cx="606.0" cy="268.1" r="4" fill="#ffcd60"/>
+<g class="a161" opacity="0"><text x="440" y="424" font-size="15" fill="#eef1f8" font-weight="600" text-anchor="middle">turn 81: the winning path is number 316</text></g>
+<path class="a162" opacity="0" d="M606.0 268.1L612.2 338.6" stroke="#ffcd60" stroke-width="2.5"/>
+<circle class="a162" opacity="0" cx="612.2" cy="338.6" r="4" fill="#ffcd60"/>
+<g class="a163" opacity="0"><text x="440" y="424" font-size="15" fill="#eef1f8" font-weight="600" text-anchor="middle">turn 82: the winning path is number 3,643</text></g>
+<path class="a164" opacity="0" d="M612.2 338.6L618.4 277.0" stroke="#ffcd60" stroke-width="2.5"/>
+<circle class="a164" opacity="0" cx="618.4" cy="277.0" r="4" fill="#ffcd60"/>
+<g class="a165" opacity="0"><text x="440" y="424" font-size="15" fill="#eef1f8" font-weight="600" text-anchor="middle">turn 83: the winning path is number 431</text></g>
+<path class="a166" opacity="0" d="M618.4 277.0L624.6 232.5" stroke="#ffcd60" stroke-width="2.5"/>
+<circle class="a166" opacity="0" cx="624.6" cy="232.5" r="4" fill="#ffcd60"/>
+<g class="a167" opacity="0"><text x="440" y="424" font-size="15" fill="#eef1f8" font-weight="600" text-anchor="middle">turn 84: the winning path is number 92</text></g>
+<path class="a168" opacity="0" d="M624.6 232.5L630.8 251.7" stroke="#ffcd60" stroke-width="2.5"/>
+<circle class="a168" opacity="0" cx="630.8" cy="251.7" r="4" fill="#ffcd60"/>
+<g class="a169" opacity="0"><text x="440" y="424" font-size="15" fill="#eef1f8" font-weight="600" text-anchor="middle">turn 85: the winning path is number 179</text></g>
+<path class="a170" opacity="0" d="M630.8 251.7L637.0 334.1" stroke="#ffcd60" stroke-width="2.5"/>
+<circle class="a170" opacity="0" cx="637.0" cy="334.1" r="4" fill="#ffcd60"/>
+<g class="a171" opacity="0"><text x="440" y="424" font-size="15" fill="#eef1f8" font-weight="600" text-anchor="middle">turn 86: the winning path is number 3,113</text></g>
+<path class="a172" opacity="0" d="M637.0 334.1L643.2 340.8" stroke="#ffcd60" stroke-width="2.5"/>
+<circle class="a172" opacity="0" cx="643.2" cy="340.8" r="4" fill="#ffcd60"/>
+<g class="a173" opacity="0"><text x="440" y="424" font-size="15" fill="#eef1f8" font-weight="600" text-anchor="middle">turn 87: the winning path is number 3,935</text></g>
+<path class="a174" opacity="0" d="M643.2 340.8L649.4 315.0" stroke="#ffcd60" stroke-width="2.5"/>
+<circle class="a174" opacity="0" cx="649.4" cy="315.0" r="4" fill="#ffcd60"/>
+<g class="a175" opacity="0"><text x="440" y="424" font-size="15" fill="#eef1f8" font-weight="600" text-anchor="middle">turn 88: the winning path is number 1,608</text></g>
+<path class="a176" opacity="0" d="M649.4 315.0L655.5 325.6" stroke="#ffcd60" stroke-width="2.5"/>
+<circle class="a176" opacity="0" cx="655.5" cy="325.6" r="4" fill="#ffcd60"/>
+<g class="a177" opacity="0"><text x="440" y="424" font-size="15" fill="#eef1f8" font-weight="600" text-anchor="middle">turn 89: the winning path is number 2,317</text></g>
+<text x="661.735" y="372" font-size="12" fill="#a2a9ba" font-weight="400" text-anchor="middle">90</text>
+<path class="a178" opacity="0" d="M655.5 325.6L661.7 232.2" stroke="#ffcd60" stroke-width="2.5"/>
+<circle class="a178" opacity="0" cx="661.7" cy="232.2" r="4" fill="#ffcd60"/>
+<g class="a179" opacity="0"><text x="440" y="424" font-size="15" fill="#eef1f8" font-weight="600" text-anchor="middle">turn 90: the winning path is number 91</text></g>
+<path class="a180" opacity="0" d="M661.7 232.2L667.9 240.6" stroke="#ffcd60" stroke-width="2.5"/>
+<circle class="a180" opacity="0" cx="667.9" cy="240.6" r="4" fill="#ffcd60"/>
+<g class="a181" opacity="0"><text x="440" y="424" font-size="15" fill="#eef1f8" font-weight="600" text-anchor="middle">turn 91: the winning path is number 122</text></g>
+<path class="a182" opacity="0" d="M667.9 240.6L674.1 280.0" stroke="#ffcd60" stroke-width="2.5"/>
+<circle class="a182" opacity="0" cx="674.1" cy="280.0" r="4" fill="#ffcd60"/>
+<g class="a183" opacity="0"><text x="440" y="424" font-size="15" fill="#eef1f8" font-weight="600" text-anchor="middle">turn 92: the winning path is number 477</text></g>
+<path class="a184" opacity="0" d="M674.1 280.0L680.3 218.1" stroke="#ffcd60" stroke-width="2.5"/>
+<circle class="a184" opacity="0" cx="680.3" cy="218.1" r="4" fill="#ffcd60"/>
+<g class="a185" opacity="0"><text x="440" y="424" font-size="15" fill="#eef1f8" font-weight="600" text-anchor="middle">turn 93: the winning path is number 56</text></g>
+<path class="a186" opacity="0" d="M680.3 218.1L686.5 235.2" stroke="#ffcd60" stroke-width="2.5"/>
+<circle class="a186" opacity="0" cx="686.5" cy="235.2" r="4" fill="#ffcd60"/>
+<g class="a187" opacity="0"><text x="440" y="424" font-size="15" fill="#eef1f8" font-weight="600" text-anchor="middle">turn 94: the winning path is number 101</text></g>
+<path class="a188" opacity="0" d="M686.5 235.2L692.7 237.6" stroke="#ffcd60" stroke-width="2.5"/>
+<circle class="a188" opacity="0" cx="692.7" cy="237.6" r="4" fill="#ffcd60"/>
+<g class="a189" opacity="0"><text x="440" y="424" font-size="15" fill="#eef1f8" font-weight="600" text-anchor="middle">turn 95: the winning path is number 110</text></g>
+<path class="a190" opacity="0" d="M692.7 237.6L698.9 168.4" stroke="#ffcd60" stroke-width="2.5"/>
+<circle class="a190" opacity="0" cx="698.9" cy="168.4" r="4" fill="#ffcd60"/>
+<g class="a191" opacity="0"><text x="440" y="424" font-size="15" fill="#eef1f8" font-weight="600" text-anchor="middle">turn 96: the winning path is number 10</text></g>
+<path class="a192" opacity="0" d="M698.9 168.4L705.1 133.7" stroke="#ffcd60" stroke-width="2.5"/>
+<circle class="a192" opacity="0" cx="705.1" cy="133.7" r="4" fill="#ffcd60"/>
+<g class="a193" opacity="0"><text x="440" y="424" font-size="15" fill="#eef1f8" font-weight="600" text-anchor="middle">turn 97: the winning path is number 3</text></g>
+<path class="a194" opacity="0" d="M705.1 133.7L711.2 122.0" stroke="#ffcd60" stroke-width="2.5"/>
+<circle class="a194" opacity="0" cx="711.2" cy="122.0" r="4" fill="#ffcd60"/>
+<g class="a195" opacity="0"><text x="440" y="424" font-size="15" fill="#eef1f8" font-weight="600" text-anchor="middle">turn 98: the winning path is number 2</text></g>
+<path class="a196" opacity="0" d="M711.2 122.0L717.4 207.7" stroke="#ffcd60" stroke-width="2.5"/>
+<circle class="a196" opacity="0" cx="717.4" cy="207.7" r="4" fill="#ffcd60"/>
+<g class="a197" opacity="0"><text x="440" y="424" font-size="15" fill="#eef1f8" font-weight="600" text-anchor="middle">turn 99: the winning path is number 39</text></g>
+<text x="723.615" y="372" font-size="12" fill="#a2a9ba" font-weight="400" text-anchor="middle">100</text>
+<path class="a198" opacity="0" d="M717.4 207.7L723.6 304.0" stroke="#ffcd60" stroke-width="2.5"/>
+<circle class="a198" opacity="0" cx="723.6" cy="304.0" r="4" fill="#ffcd60"/>
+<g class="a199" opacity="0"><text x="440" y="424" font-size="15" fill="#eef1f8" font-weight="600" text-anchor="middle">turn 100: the winning path is number 1,098</text></g>
+<path class="a200" opacity="0" d="M723.6 304.0L729.8 299.8" stroke="#ffcd60" stroke-width="2.5"/>
+<circle class="a200" opacity="0" cx="729.8" cy="299.8" r="4" fill="#ffcd60"/>
+<g class="a201" opacity="0"><text x="440" y="424" font-size="15" fill="#eef1f8" font-weight="600" text-anchor="middle">turn 101: the winning path is number 949</text></g>
+<path class="a202" opacity="0" d="M729.8 299.8L736.0 237.6" stroke="#ffcd60" stroke-width="2.5"/>
+<circle class="a202" opacity="0" cx="736.0" cy="237.6" r="4" fill="#ffcd60"/>
+<g class="a203" opacity="0"><text x="440" y="424" font-size="15" fill="#eef1f8" font-weight="600" text-anchor="middle">turn 102: the winning path is number 110</text></g>
+<path class="a204" opacity="0" d="M736.0 237.6L742.2 284.3" stroke="#ffcd60" stroke-width="2.5"/>
+<circle class="a204" opacity="0" cx="742.2" cy="284.3" r="4" fill="#ffcd60"/>
+<g class="a205" opacity="0"><text x="440" y="424" font-size="15" fill="#eef1f8" font-weight="600" text-anchor="middle">turn 103: the winning path is number 554</text></g>
+<path class="a206" opacity="0" d="M742.2 284.3L748.4 296.8" stroke="#ffcd60" stroke-width="2.5"/>
+<circle class="a206" opacity="0" cx="748.4" cy="296.8" r="4" fill="#ffcd60"/>
+<g class="a207" opacity="0"><text x="440" y="424" font-size="15" fill="#eef1f8" font-weight="600" text-anchor="middle">turn 104: the winning path is number 855</text></g>
+<path class="a208" opacity="0" d="M748.4 296.8L754.6 219.2" stroke="#ffcd60" stroke-width="2.5"/>
+<circle class="a208" opacity="0" cx="754.6" cy="219.2" r="4" fill="#ffcd60"/>
+<g class="a209" opacity="0"><text x="440" y="424" font-size="15" fill="#eef1f8" font-weight="600" text-anchor="middle">turn 105: the winning path is number 58</text></g>
+<path class="a210" opacity="0" d="M754.6 219.2L760.7 210.5" stroke="#ffcd60" stroke-width="2.5"/>
+<circle class="a210" opacity="0" cx="760.7" cy="210.5" r="4" fill="#ffcd60"/>
+<g class="a211" opacity="0"><text x="440" y="424" font-size="15" fill="#eef1f8" font-weight="600" text-anchor="middle">turn 106: the winning path is number 43</text></g>
+<path class="a212" opacity="0" d="M760.7 210.5L766.9 201.1" stroke="#ffcd60" stroke-width="2.5"/>
+<circle class="a212" opacity="0" cx="766.9" cy="201.1" r="4" fill="#ffcd60"/>
+<g class="a213" opacity="0"><text x="440" y="424" font-size="15" fill="#eef1f8" font-weight="600" text-anchor="middle">turn 107: the winning path is number 31</text></g>
+<path class="a214" opacity="0" d="M766.9 201.1L773.1 171.2" stroke="#ffcd60" stroke-width="2.5"/>
+<circle class="a214" opacity="0" cx="773.1" cy="171.2" r="4" fill="#ffcd60"/>
+<g class="a215" opacity="0"><text x="440" y="424" font-size="15" fill="#eef1f8" font-weight="600" text-anchor="middle">turn 108: the winning path is number 11</text></g>
+<path class="a216" opacity="0" d="M773.1 171.2L779.3 262.9" stroke="#ffcd60" stroke-width="2.5"/>
+<circle class="a216" opacity="0" cx="779.3" cy="262.9" r="4" fill="#ffcd60"/>
+<g class="a217" opacity="0"><text x="440" y="424" font-size="15" fill="#eef1f8" font-weight="600" text-anchor="middle">turn 109: the winning path is number 264</text></g>
+<text x="785.496" y="372" font-size="12" fill="#a2a9ba" font-weight="400" text-anchor="middle">110</text>
+<path class="a218" opacity="0" d="M779.3 262.9L785.5 265.5" stroke="#ffcd60" stroke-width="2.5"/>
+<circle class="a218" opacity="0" cx="785.5" cy="265.5" r="4" fill="#ffcd60"/>
+<g class="a219" opacity="0"><text x="440" y="424" font-size="15" fill="#eef1f8" font-weight="600" text-anchor="middle">turn 110: the winning path is number 289</text></g>
+<path class="a220" opacity="0" d="M785.5 265.5L791.7 202.0" stroke="#ffcd60" stroke-width="2.5"/>
+<circle class="a220" opacity="0" cx="791.7" cy="202.0" r="4" fill="#ffcd60"/>
+<g class="a221" opacity="0"><text x="440" y="424" font-size="15" fill="#eef1f8" font-weight="600" text-anchor="middle">turn 111: the winning path is number 32</text></g>
+<path class="a222" opacity="0" d="M791.7 202.0L797.9 255.4" stroke="#ffcd60" stroke-width="2.5"/>
+<circle class="a222" opacity="0" cx="797.9" cy="255.4" r="4" fill="#ffcd60"/>
+<g class="a223" opacity="0"><text x="440" y="424" font-size="15" fill="#eef1f8" font-weight="600" text-anchor="middle">turn 112: the winning path is number 204</text></g>
+<path class="a224" opacity="0" d="M797.9 255.4L804.1 319.0" stroke="#ffcd60" stroke-width="2.5"/>
+<circle class="a224" opacity="0" cx="804.1" cy="319.0" r="4" fill="#ffcd60"/>
+<g class="a225" opacity="0"><text x="440" y="424" font-size="15" fill="#eef1f8" font-weight="600" text-anchor="middle">turn 113: the winning path is number 1,844</text></g>
+<path class="a226" opacity="0" d="M804.1 319.0L810.2 242.7" stroke="#ffcd60" stroke-width="2.5"/>
+<circle class="a226" opacity="0" cx="810.2" cy="242.7" r="4" fill="#ffcd60"/>
+<g class="a227" opacity="0"><text x="440" y="424" font-size="15" fill="#eef1f8" font-weight="600" text-anchor="middle">turn 114: the winning path is number 131</text></g>
+<path class="a228" opacity="0" d="M810.2 242.7L816.4 122.0" stroke="#ffcd60" stroke-width="2.5"/>
+<circle class="a228" opacity="0" cx="816.4" cy="122.0" r="4" fill="#ffcd60"/>
+<g class="a229" opacity="0"><text x="440" y="424" font-size="15" fill="#eef1f8" font-weight="600" text-anchor="middle">turn 115: the winning path is number 2</text></g>
+<path class="a230" opacity="0" d="M816.4 122.0L822.6 102.0" stroke="#ffcd60" stroke-width="2.5"/>
+<circle class="a230" opacity="0" cx="822.6" cy="102.0" r="4" fill="#ffcd60"/>
+<g class="a231" opacity="0"><text x="440" y="424" font-size="15" fill="#eef1f8" font-weight="600" text-anchor="middle">turn 116: the winning path is number 1</text></g>
+<path class="a232" opacity="0" d="M822.6 102.0L828.8 102.0" stroke="#ffcd60" stroke-width="2.5"/>
+<circle class="a232" opacity="0" cx="828.8" cy="102.0" r="4" fill="#ffcd60"/>
+<g class="a233" opacity="0"><text x="440" y="424" font-size="15" fill="#eef1f8" font-weight="600" text-anchor="middle">turn 117: the winning path is number 1</text></g>
+<path class="a234" opacity="0" d="M828.8 102.0L835.0 102.0" stroke="#ffcd60" stroke-width="2.5"/>
+<circle class="a234" opacity="0" cx="835.0" cy="102.0" r="4" fill="#6ef5aa"/>
+<g class="a235" opacity="0"><text x="440" y="424" font-size="15" fill="#6ef5aa" font-weight="600" text-anchor="middle">turn 118: solved!</text></g>
+<text x="440" y="394" font-size="12" fill="#a2a9ba" font-weight="400" text-anchor="middle">turn</text>
+<text x="440" y="452" font-size="13" fill="#a2a9ba" font-weight="400" text-anchor="middle">Gold: the path that ends up solving it. Its lowest place was 3,935, so keeping only the favourite would have lost it.</text>
+</svg>
