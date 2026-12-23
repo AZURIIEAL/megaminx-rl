@@ -92,7 +92,7 @@ In a normal `--player ai` window, press `M` or click **Scramble by hand** to swi
 
 ### In the browser
 
-[The web page](https://azuriieal.github.io/megaminx-rl/play.html) runs on the visitor's own computer, on the graphics card if the browser allows it (WebGPU) and on the processor otherwise. It times the network when it loads, then picks how many positions to keep open so that a full scramble takes about 15 seconds. The network is a 16 MB download, and ONNX Runtime Web comes from the internet, so the page needs a connection. After training a new main network, run `python -m rl.export_web` to update it. To try the page on your own computer, run `python -m http.server -d docs` and open http://localhost:8000/play.html.
+[The web page](https://azuriieal.github.io/megaminx-rl/play.html) runs on the visitor's own computer, on the graphics card if the browser allows it (WebGPU) and on the processor otherwise. iPhones and iPads always use the processor, because a [Safari bug](https://bugs.webkit.org/show_bug.cgi?id=304810) closes the page when they use the graphics card. It times the network when it loads, then picks how many positions to keep open so that a full scramble takes about 15 seconds. The network is a 16 MB download, and ONNX Runtime Web comes from the internet, so the page needs a connection. After training a new main network, run `python -m rl.export_web` to update it. To try the page on your own computer, run `python -m http.server -d docs` and open http://localhost:8000/play.html.
 
 ## How the network learns
 

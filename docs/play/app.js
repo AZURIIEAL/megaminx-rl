@@ -322,7 +322,13 @@ new ResizeObserver(() => {
   solid.fit();
 }).observe($("circles"));
 
-// Add ?device=cpu to the address to run it without the graphics card
-worker.postMessage({ type: "load", device: new URLSearchParams(location.search).get("device") });
+// Safari on iPhones and iPads closes the page when the network runs on the graphics card, so they use the
+// processor (https://bugs.webkit.org/show_bug.cgi?id=304810). iPads call themselves Macs, but Macs have no touch screen.
+const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent) ||
+  (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+
+// Add ?device=cpu or ?device=gpu to the address to choose for yourself
+const device = new URLSearchParams(location.search).get("device") ?? (isIOS ? "cpu" : null);
+worker.postMessage({ type: "load", device });
 refresh();
 requestAnimationFrame(frame);
