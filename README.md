@@ -290,3 +290,7 @@ python docs/make_diagrams.py --refresh     collect new examples from your own tr
 | Registry | `NETWORKS` in `network.py` | Networks are picked by name with `--net` |
 
 [game/README.md](game/README.md) covers the game's own design in more detail, and [rl/README.md](rl/README.md) covers training.
+
+## Licence
+
+[MIT](LICENSE)
